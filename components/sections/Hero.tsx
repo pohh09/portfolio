@@ -57,10 +57,10 @@ export default function Hero() {
 
         {/* Floating doodle decorations */}
         <span className="hero-sparkle pointer-events-none absolute top-32 left-[8%] text-3xl opacity-0 text-[#FAD074]">✦</span>
-        <span className="hero-sparkle pointer-events-none absolute top-52 left-[5%] text-xl text-[#E94F83] opacity-0">♡</span>
+        <span className="hero-sparkle pointer-events-none absolute top-52 left-[5%] text-xl text-[#E94F83] opacity-0">✦</span>
         <span className="hero-sparkle pointer-events-none absolute top-28 right-[36%] text-2xl text-[#FAD074] opacity-0">★</span>
         <span className="hero-sparkle pointer-events-none absolute bottom-24 right-[42%] text-lg text-[#B9A1E8] opacity-0">✦</span>
-        <span className="hero-sparkle pointer-events-none absolute bottom-16 left-[38%] text-xl text-[#82D9A7] opacity-0">♡</span>
+        <span className="hero-sparkle pointer-events-none absolute bottom-16 left-[38%] text-xl text-[#82D9A7] opacity-0">★</span>
 
         {/* ── Content Grid (Two-Column Layout) ─────────────────────────────────── */}
         <div className="relative z-10 mx-auto w-[94%] sm:w-[90%] max-w-[1500px] px-2 sm:px-4 lg:px-8">
@@ -71,9 +71,8 @@ export default function Hero() {
               {/* Small introduction */}
               <div ref={badgeRef} className="opacity-0 mb-3 sm:mb-4 flex items-center gap-2">
                 <span className="font-kalam text-xl sm:text-2xl text-[#542B43] font-bold tracking-wide">
-                  Hello, I&apos;m Pooja Daki.
+                  Hi, I&apos;m Pooja Daki.
                 </span>
-                <span className="text-xl sm:text-2xl text-[#E94F83] animate-doodle">♡</span>
               </div>
 
               {/* Main Heading */}
