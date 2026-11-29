@@ -3,7 +3,6 @@
 import { useState, useRef, useEffect } from "react";
 import {
   Send,
-  Sparkles,
   CheckCircle,
   AlertCircle,
   Copy,
@@ -11,39 +10,32 @@ import {
   ArrowUpRight,
   ArrowRight,
   Mail,
-  MessageSquare
+  MessageSquare,
+  Briefcase,
+  Building,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
-import { motion } from "framer-motion";
 import { gsap } from "@/lib/animations/gsapSetup";
 
-const quickTopics = [
-  {
-    label: "Frontend / Full-Stack Role",
-    message: "Hi Pooja, I came across your portfolio and would love to discuss a Full-Stack / Frontend Developer opportunity with our team!"
-  },
-  {
-    label: "Figma to Code Project",
-    message: "Hi Pooja, we have a Figma design and need a clean, responsive React + Tailwind CSS implementation."
-  },
-  {
-    label: "Freelance / MVP Build",
-    message: "Hi Pooja, I have a web application project and would love to collaborate on building a scalable MVP together."
-  },
-  {
-    label: "Say Hello / Chat",
-    message: "Hi Pooja, just wanted to say great work on your portfolio! Let's stay connected."
-  },
+const freelanceProjectTypes = [
+  "Website Development",
+  "Landing Page",
+  "Website Redesign",
+  "Full-Stack Web App",
+  "Other",
 ];
 
 export default function Contact() {
+  const [inquiryType, setInquiryType] = useState<"freelance" | "recruitment">("freelance");
+  const [selectedProjectType, setSelectedProjectType] = useState<string>("Website Development");
+  const [company, setCompany] = useState<string>("");
+  const [name, setName] = useState<string>("");
+  const [email, setEmail] = useState<string>("");
+  const [message, setMessage] = useState<string>("");
+
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState<"success" | "error" | "">("");
   const [copiedEmail, setCopiedEmail] = useState(false);
-  const [selectedTopic, setSelectedTopic] = useState<string>("");
-  const [message, setMessage] = useState<string>("");
-  const [name, setName] = useState<string>("");
-  const [email, setEmail] = useState<string>("");
 
   const sectionRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLDivElement>(null);
@@ -101,19 +93,36 @@ export default function Contact() {
     return () => ctx.revert();
   }, []);
 
+  // Listen to custom event from Services section
+  useEffect(() => {
+    const handleServiceSelect = (e: Event) => {
+      const customEvent = e as CustomEvent<{ service: string }>;
+      if (customEvent.detail?.service) {
+        setInquiryType("freelance");
+        const matched = freelanceProjectTypes.find((t) =>
+          customEvent.detail.service.toLowerCase().includes(t.toLowerCase()) ||
+          t.toLowerCase().includes(customEvent.detail.service.toLowerCase())
+        );
+        if (matched) {
+          setSelectedProjectType(matched);
+        }
+        setMessage(
+          `Hi Pooja, I am interested in your ${customEvent.detail.service} service. Let's discuss scope, requirements, and timeline!`
+        );
+      }
+    };
+    window.addEventListener("select-service-inquiry", handleServiceSelect);
+    return () => window.removeEventListener("select-service-inquiry", handleServiceSelect);
+  }, []);
+
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(emailAddress);
       setCopiedEmail(true);
       setTimeout(() => setCopiedEmail(false), 2400);
     } catch {
-
+      // Clipboard fallback
     }
-  };
-
-  const handleTopicSelect = (topic: typeof quickTopics[0]) => {
-    setSelectedTopic(topic.label);
-    setMessage(topic.message);
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -139,7 +148,7 @@ export default function Contact() {
         setMessage("");
         setName("");
         setEmail("");
-        setSelectedTopic("");
+        setCompany("");
       } else {
         setStatus("error");
       }
@@ -156,7 +165,6 @@ export default function Contact() {
       ref={sectionRef}
       className="relative overflow-hidden pt-10 sm:pt-14 pb-14 sm:pb-20 bg-[#FFF8F5]"
     >
-
       <div className="pointer-events-none absolute inset-0 w-full h-full overflow-hidden select-none -z-10">
         <div className="absolute top-1/4 left-1/3 h-80 w-80 rounded-full bg-[#E85D8B]/4 blur-3xl" />
         <div className="absolute bottom-1/4 right-1/3 h-80 w-80 rounded-full bg-[#B9A1E8]/5 blur-3xl" />
@@ -168,9 +176,7 @@ export default function Contact() {
       <div className="pointer-events-none absolute bottom-16 right-1/4 text-[#E85D8B] text-lg animate-float-slow select-none opacity-35">✦</div>
 
       <div className="mx-auto w-[92%] sm:w-[88%] lg:w-[80%] max-w-[1600px] px-1 sm:px-4 relative z-10">
-
         <div ref={headerRef} className="max-w-3xl mb-6 sm:mb-8 text-left">
-
           <div className="inline-flex items-center gap-2 mb-4 sm:mb-5 rounded-full bg-[#FCE8E8] border border-[#F8D2D9] px-3.5 py-0.5 text-xs font-kalam font-bold text-[#E85D8B] shadow-2xs">
             <span className="h-1.5 w-1.5 rounded-full bg-[#E85D8B] animate-ping" />
             <span>CONTACT</span>
@@ -200,16 +206,14 @@ export default function Contact() {
           </h2>
 
           <p className="mt-2 text-xs sm:text-sm lg:text-base text-[#756875] font-normal leading-relaxed">
-            Looking for a dedicated <strong className="text-[#302535] font-bold">Full-Stack or Frontend Developer</strong> who crafts clean code, responsive UX, and scalable backend architecture? My inbox is always open.
+            Looking for a dedicated <strong className="text-[#302535] font-bold">Full-Stack or Frontend Developer</strong> for full-time opportunities or freelance web projects? My inbox is always open.
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-stretch">
-
+          {/* Left Column — Contact Information */}
           <div ref={leftColRef} className="lg:col-span-5 flex flex-col justify-between space-y-4">
-
             <div className="relative rounded-[24px] sm:rounded-[26px] bg-gradient-to-br from-[#FFFDFC] via-[#FFF8F9] to-[#FAF7FE] border-2 border-[#F0DCE3] p-5 sm:p-6 shadow-[0_10px_28px_-10px_rgba(232,93,139,0.1)] transition-all duration-300 hover:border-[#F29AB2] hover:shadow-[0_12px_32px_-8px_rgba(232,93,139,0.16)] flex flex-col justify-between">
-
               <div>
                 <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#F0DCE3]">
                   <div className="flex items-center gap-2.5">
@@ -268,11 +272,9 @@ export default function Contact() {
                   )}
                 </button>
               </div>
-
             </div>
 
             <div className="relative rounded-[24px] sm:rounded-[26px] bg-white border-2 border-[#F0DCE3] p-5 shadow-[0_10px_28px_-10px_rgba(232,93,139,0.08)] flex flex-col justify-between">
-
               <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#F0DCE3]">
                 <h3 className="text-xs font-mono font-bold uppercase tracking-wider text-[#302535]">
                   PROFESSIONAL PROFILES
@@ -281,7 +283,6 @@ export default function Contact() {
               </div>
 
               <div className="grid grid-cols-3 gap-2.5">
-
                 <a
                   href="https://github.com/pohh09"
                   target="_blank"
@@ -315,7 +316,6 @@ export default function Contact() {
                   <span>Email</span>
                   <ArrowUpRight size={11} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
-
               </div>
 
               <div className="mt-3.5 pt-2.5 border-t border-[#F0DCE3]/70 flex items-center justify-between text-[11px] font-mono text-[#756875]">
@@ -325,17 +325,15 @@ export default function Contact() {
                 </div>
                 <span className="text-[#E85D8B] font-bold font-kalam">let&apos;s talk ✨</span>
               </div>
-
             </div>
-
           </div>
 
+          {/* Right Column — Dual Purpose Contact Form */}
           <div className="lg:col-span-7 flex">
             <div
               ref={formCardRef}
               className="relative w-full rounded-[24px] sm:rounded-[28px] bg-white border-2 border-[#F0DCE3] p-5 sm:p-6 lg:p-7 shadow-[0_14px_40px_-12px_rgba(232,93,139,0.12)] flex flex-col justify-between will-change-transform"
             >
-
               <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#F0DCE3]">
                 <div className="flex items-center gap-2">
                   <div className="flex items-center gap-1.5">
@@ -354,35 +352,33 @@ export default function Contact() {
                 </div>
               </div>
 
-              <div className="mb-3.5">
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="text-[11px] font-mono font-bold text-[#756875] uppercase tracking-wider">
-                    Select a Topic / Need Ideas?
-                  </label>
-                  <span className="text-[10px] font-kalam text-[#E85D8B]">auto-fills message ✨</span>
-                </div>
+              {/* Inquiry Type Toggle: Freelance vs Recruitment */}
+              <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#FFF5F7] border border-[#F8D2D9] mb-4">
+                <button
+                  type="button"
+                  onClick={() => setInquiryType("freelance")}
+                  className={`py-2 px-3 rounded-xl text-xs sm:text-[13px] font-bold font-kalam transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${
+                    inquiryType === "freelance"
+                      ? "bg-white text-[#E85D8B] shadow-2xs border border-[#F8D2D9]"
+                      : "text-[#756875] hover:text-[#E85D8B]"
+                  }`}
+                >
+                  <Briefcase size={14} className={inquiryType === "freelance" ? "text-[#E85D8B]" : "text-[#A396A3]"} />
+                  <span>Freelance Project Inquiry</span>
+                </button>
 
-                <div className="flex flex-wrap gap-1.5">
-                  {quickTopics.map((topic) => {
-                    const isSelected = selectedTopic === topic.label;
-                    return (
-                      <button
-                        key={topic.label}
-                        type="button"
-                        onClick={() => handleTopicSelect(topic)}
-                        className={`
-                          px-2.5 py-1 rounded-full text-[11px] font-bold transition-all cursor-pointer shadow-2xs active:scale-95
-                          ${isSelected
-                            ? "bg-[#E85D8B] text-white border border-[#E85D8B] shadow-xs"
-                            : "bg-[#FFF9F6] text-[#302535] border border-[#F0DCE3] hover:border-[#E85D8B] hover:bg-[#FFF1EC]"
-                          }
-                        `}
-                      >
-                        <span>{topic.label}</span>
-                      </button>
-                    );
-                  })}
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setInquiryType("recruitment")}
+                  className={`py-2 px-3 rounded-xl text-xs sm:text-[13px] font-bold font-kalam transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${
+                    inquiryType === "recruitment"
+                      ? "bg-white text-[#E85D8B] shadow-2xs border border-[#F8D2D9]"
+                      : "text-[#756875] hover:text-[#E85D8B]"
+                  }`}
+                >
+                  <Building size={14} className={inquiryType === "recruitment" ? "text-[#E85D8B]" : "text-[#A396A3]"} />
+                  <span>Job / Recruitment Opportunity</span>
+                </button>
               </div>
 
               {status === "success" ? (
@@ -417,9 +413,19 @@ export default function Contact() {
                   onSubmit={handleSubmit}
                   className="space-y-3"
                 >
+                  {/* Hidden field indicating type of inquiry */}
+                  <input
+                    type="hidden"
+                    name="inquiry_type"
+                    value={
+                      inquiryType === "freelance"
+                        ? "Freelance Project Inquiry"
+                        : "Job / Recruitment Opportunity"
+                    }
+                  />
 
+                  {/* Common Name & Email Fields */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-
                     <div>
                       <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#302535] mb-1">
                         Your Name <span className="text-[#E85D8B]">*</span>
@@ -450,12 +456,67 @@ export default function Contact() {
                     </div>
                   </div>
 
+                  {/* FREELANCE: Project Type Pills */}
+                  {inquiryType === "freelance" && (
+                    <div>
+                      <div className="flex items-center justify-between mb-1.5">
+                        <label className="text-[11px] font-mono font-bold text-[#756875] uppercase tracking-wider">
+                          Project Type
+                        </label>
+                        <span className="text-[10px] font-kalam text-[#E85D8B]">what are we building? ✦</span>
+                      </div>
+
+                      <input type="hidden" name="project_type" value={selectedProjectType} />
+
+                      <div className="flex flex-wrap gap-1.5">
+                        {freelanceProjectTypes.map((type) => {
+                          const isSelected = selectedProjectType === type;
+                          return (
+                            <button
+                              key={type}
+                              type="button"
+                              onClick={() => setSelectedProjectType(type)}
+                              className={`
+                                px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95
+                                ${isSelected
+                                  ? "bg-[#E85D8B] text-white border border-[#E85D8B] shadow-xs"
+                                  : "bg-[#FFF9F6] text-[#302535] border border-[#F0DCE3] hover:border-[#E85D8B] hover:bg-[#FFF1EC]"
+                                }
+                              `}
+                            >
+                              <span>{type}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {/* RECRUITMENT: Optional Company Field */}
+                  {inquiryType === "recruitment" && (
+                    <div>
+                      <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#302535] mb-1">
+                        Company / Organization <span className="text-[#A396A3] font-normal lowercase">(optional)</span>
+                      </label>
+                      <input
+                        name="company"
+                        value={company}
+                        onChange={(e) => setCompany(e.target.value)}
+                        placeholder="e.g. Acme Inc. / Tech Studio"
+                        className="w-full rounded-xl border border-[#F0DCE3] bg-[#FFFDFC] px-3.5 py-2 text-[#302535] placeholder-[#A396A3] outline-none font-sans font-medium text-xs sm:text-sm transition-all focus:border-[#E85D8B] focus:ring-2 focus:ring-[#E85D8B]/15 shadow-2xs"
+                      />
+                    </div>
+                  )}
+
+                  {/* Message Field */}
                   <div className="relative">
                     <div className="flex items-center justify-between mb-1">
                       <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#302535]">
-                        Your Message <span className="text-[#E85D8B]">*</span>
+                        Message <span className="text-[#E85D8B]">*</span>
                       </label>
-                      <span className="text-[#E85D8B] text-[11px] font-kalam select-none">tell me about your vision ✦</span>
+                      <span className="text-[#E85D8B] text-[11px] font-kalam select-none">
+                        {inquiryType === "freelance" ? "tell me about your project ✦" : "tell me about the role ✦"}
+                      </span>
                     </div>
                     <textarea
                       name="message"
@@ -463,8 +524,12 @@ export default function Contact() {
                       rows={3}
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
-                      style={{ minHeight: "85px" }}
-                      placeholder="Tell me about the role, project, design tokens, or vision..."
+                      style={{ minHeight: "90px" }}
+                      placeholder={
+                        inquiryType === "freelance"
+                          ? "Tell me about your project goals, required features, timeline, or estimated budget..."
+                          : "Tell me about the engineering role, team, tech stack, and next steps..."
+                      }
                       className="w-full rounded-xl border border-[#F0DCE3] bg-[#FFFDFC] px-3.5 py-2 text-[#302535] placeholder-[#A396A3] outline-none resize-none font-sans font-medium text-xs sm:text-sm leading-relaxed transition-all focus:border-[#E85D8B] focus:ring-2 focus:ring-[#E85D8B]/15 shadow-2xs"
                     />
                   </div>
@@ -475,8 +540,19 @@ export default function Contact() {
                       disabled={loading}
                       className="group relative w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E85D8B] to-[#F29AB2] hover:from-[#D84C7A] hover:to-[#E85D8B] text-white px-6 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_4px_16px_rgba(232,93,139,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(232,93,139,0.45)] active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                     >
-                      <Send size={14} className={`transition-transform duration-200 ${loading ? "animate-spin" : "group-hover:translate-x-0.5 group-hover:-translate-y-0.5"}`} />
-                      <span>{loading ? "Sending Message..." : "Send Message"}</span>
+                      <Send
+                        size={14}
+                        className={`transition-transform duration-200 ${
+                          loading ? "animate-spin" : "group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                        }`}
+                      />
+                      <span>
+                        {loading
+                          ? "Sending Message..."
+                          : inquiryType === "freelance"
+                          ? "Send Freelance Inquiry"
+                          : "Send Recruitment Inquiry"}
+                      </span>
                       <ArrowRight size={13} className="transition-transform duration-200 group-hover:translate-x-1" />
                     </button>
                   </div>
@@ -484,17 +560,19 @@ export default function Contact() {
                   {status === "error" && (
                     <div className="mt-2 flex w-full items-center gap-2 rounded-xl border border-rose-300 bg-[#FFF5F6] p-3 text-xs font-bold text-rose-800 shadow-2xs animate-fadeIn">
                       <AlertCircle size={15} className="text-rose-600 shrink-0" />
-                      <span>Something went wrong. Please email directly to <a href={`mailto:${emailAddress}`} className="underline text-[#E85D8B]">{emailAddress}</a></span>
+                      <span>
+                        Something went wrong. Please email directly to{" "}
+                        <a href={`mailto:${emailAddress}`} className="underline text-[#E85D8B]">
+                          {emailAddress}
+                        </a>
+                      </span>
                     </div>
                   )}
                 </form>
               )}
-
             </div>
           </div>
-
         </div>
-
       </div>
     </section>
   );

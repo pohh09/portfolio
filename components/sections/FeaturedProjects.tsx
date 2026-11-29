@@ -226,7 +226,7 @@ export default function FeaturedProjects() {
             ref={subtitleRef}
             className="mt-3 text-xs sm:text-sm lg:text-base text-[#756875] font-normal leading-relaxed"
           >
-            Some experiments, some products, all built from scratch.
+            Curated personal and portfolio projects — solving real-world challenges with modern engineering.
           </p>
         </div>
 
@@ -264,6 +264,12 @@ export default function FeaturedProjects() {
                           className={`text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${style.tagBg} ${style.tagText} ${style.tagBorder} border`}
                           dangerouslySetInnerHTML={{ __html: style.badge }}
                         />
+
+                        {project.projectType && (
+                          <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-[#EADDE3] text-[#756875] shadow-2xs">
+                            {project.projectType}
+                          </span>
+                        )}
                       </div>
 
                       <h3
@@ -276,6 +282,17 @@ export default function FeaturedProjects() {
                       <p className="text-xs sm:text-[13px] text-[#756875] leading-relaxed font-normal">
                         {project.description}
                       </p>
+
+                      {project.problem && (
+                        <div className="pt-0.5">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#A396A3] block mb-0.5">
+                            Problem Solved:
+                          </span>
+                          <p className="text-[11px] sm:text-xs text-[#5A4D5D] leading-relaxed font-normal">
+                            {project.problem}
+                          </p>
+                        </div>
+                      )}
 
                       {project.features && project.features.length > 0 && (
                         <div className="pt-0.5">
@@ -432,30 +449,30 @@ export default function FeaturedProjects() {
           })}
         </div>
 
-        <div className="mt-16 sm:mt-24 pt-2 flex justify-center">
-          <div className="relative group/git inline-flex flex-col sm:flex-row items-center justify-between gap-3 sm:gap-6 rounded-[22px] sm:rounded-full bg-white border-2 border-[#F0DCE3] px-5 sm:px-6 py-3 sm:py-2.5 shadow-[0_8px_24px_-8px_rgba(232,93,139,0.12)] hover:border-[#F29AB2] hover:shadow-[0_12px_30px_-6px_rgba(232,93,139,0.18)] transition-all duration-300 max-w-2xl w-full sm:w-auto">
+        <div className="mt-12 sm:mt-20 pt-2 flex justify-center px-2 sm:px-0">
+          <div className="relative group/git flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 rounded-[22px] md:rounded-full bg-white border-2 border-[#F0DCE3] p-4 sm:px-6 sm:py-3 shadow-[0_8px_24px_-8px_rgba(232,93,139,0.12)] hover:border-[#F29AB2] hover:shadow-[0_12px_30px_-6px_rgba(232,93,139,0.18)] transition-all duration-300 w-full max-w-xl md:max-w-2xl">
 
-            <div className="flex items-center gap-3">
-              <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl sm:rounded-full bg-[#302535] text-white shadow-2xs group-hover/git:bg-[#E85D8B] transition-colors duration-300">
-                <FaGithub size={17} />
+            <div className="flex items-center gap-3 sm:gap-3.5 w-full md:w-auto">
+              <div className="flex h-10 w-10 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-xl sm:rounded-full bg-[#302535] text-white shadow-2xs group-hover/git:bg-[#E85D8B] transition-colors duration-300">
+                <FaGithub size={18} />
               </div>
-              <div className="text-left">
+              <div className="text-left min-w-0 flex-1">
                 <p
-                  className="text-sm sm:text-base font-bold text-[#302535] font-kalam leading-tight"
+                  className="text-sm sm:text-base font-bold text-[#302535] font-kalam leading-tight truncate sm:whitespace-normal"
                   style={{ fontFamily: "var(--font-kalam), 'Kalam', cursive, sans-serif" }}
                 >
                   Want to explore more code &amp; experiments?
                 </p>
-                <span className="text-[11px] font-mono text-[#756875]">github.com/pohh09 &bull; public repositories</span>
+                <span className="text-[11px] font-mono text-[#756875] block truncate">github.com/pohh09 &bull; public repositories</span>
               </div>
             </div>
 
-            <div className="flex items-center gap-2 w-full sm:w-auto">
+            <div className="flex items-center gap-2.5 w-full md:w-auto shrink-0 justify-stretch sm:justify-end">
               <a
                 href="https://github.com/pohh09"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#302535] group-hover/git:bg-[#E85D8B] text-white px-4 py-1.5 text-xs font-bold shadow-2xs transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 rounded-full bg-[#302535] group-hover/git:bg-[#E85D8B] text-white px-4 py-2 sm:py-1.5 text-xs font-bold shadow-2xs transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <FaGithub size={13} />
                 <span>GitHub</span>
@@ -466,7 +483,7 @@ export default function FeaturedProjects() {
                 href="https://www.linkedin.com/in/pooja-daki/"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0A66C2] hover:bg-[#084e96] text-white px-4 py-1.5 text-xs font-bold shadow-2xs transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer"
+                className="flex-1 md:flex-initial inline-flex items-center justify-center gap-1.5 rounded-full bg-[#0A66C2] hover:bg-[#084e96] text-white px-4 py-2 sm:py-1.5 text-xs font-bold shadow-2xs transition-all duration-300 hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 <FaLinkedin size={13} />
                 <span>LinkedIn</span>

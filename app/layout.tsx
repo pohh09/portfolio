@@ -16,13 +16,18 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  title: "Pooja Daki — Full-Stack & Frontend Developer",
+  title: "Pooja Daki — Full-Stack & Frontend Developer | Web Development Services",
   description:
-    "Portfolio of Pooja Daki — Full Stack & Frontend Developer showcasing full-stack applications, responsive UI, design-to-code workflows, and modern web development.",
+    "Portfolio of Pooja Daki — Full Stack & Frontend Developer offering web development services, business websites, landing pages, and web applications. Open to full-time roles and freelance projects.",
   keywords: [
     "Pooja Daki",
     "Frontend Developer",
     "Full-Stack Developer",
+    "Freelance Web Developer",
+    "Web Development Services",
+    "Landing Page Development",
+    "Business Website Development",
+    "Portfolio Website Development",
     "React 19",
     "Next.js 15",
     "TypeScript",

@@ -1,53 +1,84 @@
 import {
-  Code2,
-  Palette,
-  Database,
+  Globe,
   Rocket,
-  Smartphone,
-  Sparkles,
+  RefreshCw,
+  LucideIcon,
 } from "lucide-react";
 
-export const services = [
+export type Service = {
+  id: string;
+  number: string;
+  title: string;
+  category: string;
+  description: string;
+  deliverables: string[];
+  icon: LucideIcon;
+  badge: string;
+  tagBg: string;
+  tagText: string;
+  tagBorder: string;
+  accentColor: string;
+};
+
+export const services: Service[] = [
   {
-    title: "Frontend Development",
+    id: "website-development",
+    number: "01",
+    title: "Website Development",
+    category: "Full-Stack & Business Web",
     description:
-      "Beautiful, responsive interfaces built with React, Next.js and TypeScript.",
-    icon: Code2,
-    gradient: "from-violet-500 to-indigo-500",
+      "End-to-end website engineering combining modern business landing pages, responsive personal portfolios, and scalable full-stack web applications with authentication, databases, and custom APIs.",
+    deliverables: [
+      "Modern business websites & corporate landing pages",
+      "Developer & personal portfolio websites",
+      "Custom full-stack web applications & dashboards",
+      "Authentication, API & database integrations",
+    ],
+    icon: Globe,
+    badge: "BUSINESS & FULL-STACK",
+    tagBg: "bg-[#FFF5F7]",
+    tagText: "text-[#E85D8B]",
+    tagBorder: "border-[#F8D2D9]",
+    accentColor: "#E85D8B",
   },
   {
-    title: "UI Engineering",
+    id: "landing-page-development",
+    number: "02",
+    title: "Landing Page Development",
+    category: "High-Conversion Sales Pages",
     description:
-      "Modern design systems, reusable components and clean, responsive layouts.",
-    icon: Palette,
-    gradient: "from-pink-500 to-rose-500",
-  },
-  {
-    title: "Full Stack Apps",
-    description:
-      "Full-stack MERN applications with authentication, REST APIs and MongoDB.",
-    icon: Database,
-    gradient: "from-cyan-500 to-blue-500",
-  },
-  {
-    title: "Performance",
-    description:
-      "Fast loading, SEO-friendly and optimized web experiences.",
+      "Performance-driven, high-converting landing pages tailored for startups, product launches, SaaS debuts, and targeted lead generation campaigns with optimized layout architecture.",
+    deliverables: [
+      "Startup landing pages",
+      "Product landing pages",
+      "Lead-generation landing pages",
+      "Conversion-focused layouts & quick turnaround",
+    ],
     icon: Rocket,
-    gradient: "from-orange-400 to-amber-500",
+    badge: "STARTUPS & CONVERSIONS",
+    tagBg: "bg-[#FFFDF4]",
+    tagText: "text-[#B8860B]",
+    tagBorder: "border-[#F8DC82]",
+    accentColor: "#FAD074",
   },
   {
-    title: "Responsive Design",
+    id: "website-redesign",
+    number: "03",
+    title: "Website Redesign",
+    category: "Modernization & Performance",
     description:
-      "Carefully crafted experiences across desktop, tablet and mobile.",
-    icon: Smartphone,
-    gradient: "from-emerald-500 to-green-500",
-  },
-  {
-    title: "Clean Code",
-    description:
-      "Reusable architecture with clean, maintainable code.",
-    icon: Sparkles,
-    gradient: "from-fuchsia-500 to-violet-500",
+      "Modernizing outdated websites with refreshed user interfaces, fluid mobile-first responsive improvements, clean codebases, and frontend performance optimizations.",
+    deliverables: [
+      "Modernizing outdated websites",
+      "UI improvements & design system refreshes",
+      "Responsive design improvements for all screens",
+      "Frontend performance & speed optimization",
+    ],
+    icon: RefreshCw,
+    badge: "REDESIGN & MODERNIZATION",
+    tagBg: "bg-[#F3FAF5]",
+    tagText: "text-[#2E8B57]",
+    tagBorder: "border-[#C1E7CE]",
+    accentColor: "#82D9A7",
   },
 ];

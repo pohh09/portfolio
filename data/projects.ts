@@ -3,7 +3,9 @@ export type Project = {
   slug?: string;
   title: string;
   subtitle: string;
+  projectType?: string;
   description: string;
+  problem?: string;
   image: string;
   technologies: string[];
   features: string[];
@@ -19,14 +21,16 @@ export type Project = {
 };
 
 export const projects: Project[] = [
-
   {
     id: 1,
     slug: "gethired",
     title: "GetHired – AI Career Platform",
     subtitle: "Full-Stack MERN + AI Platform",
+    projectType: "Personal Project",
     description:
       "A full-stack AI-powered career platform that helps job seekers discover opportunities, optimize resumes with ATS analysis, prepare for interviews with AI mock workspaces, and manage applications in one unified workspace.",
+    problem:
+      "Job seekers often juggle multiple disconnected tools for job searching, resume optimization, interview prep, and application tracking. GetHired brings these together into a single unified workspace with aggregated multi-board job feeds, ATS scoring, and interactive AI mock interview practice.",
     image: "/projects/gethired.png",
     technologies: [
       "React",
@@ -108,8 +112,11 @@ export const projects: Project[] = [
     slug: "nyra-ai",
     title: "Nyra AI – AI Powered Workspace",
     subtitle: "Full-Stack AI Workspace & Studio",
+    projectType: "Personal Project",
     description:
       "A full-stack AI workspace unifying conversational AI, document/image analysis, and prompt tooling into a single product, replacing the need for multiple disjointed AI tools.",
+    problem:
+      "Users frequently have to switch between disparate tools for conversational chat, prompt experimentation, and multi-modal document analysis. Nyra AI unifies these workflows with secure authentication, multi-turn AI context memory, and structured document insights.",
     image: "/projects/nyra-ai.png",
     technologies: [
       "React",
@@ -137,44 +144,14 @@ export const projects: Project[] = [
 
   {
     id: 3,
-    title: "Design System",
-    subtitle: "Figma to Code Implementation",
-    description:
-      "A pixel-perfect frontend implementation of a modern Figma design using React, TypeScript, Tailwind CSS, and Motion. Focused on reusable components, responsive layouts, smooth animations, and clean UI architecture.",
-
-    image: "/projects/design-system.png",
-
-    technologies: [
-      "React",
-      "TypeScript",
-      "Tailwind CSS",
-      "Motion",
-      "Figma",
-    ],
-
-    features: [
-      "Pixel-Perfect UI",
-      "Reusable Components",
-      "Responsive Design",
-      "Smooth Animations",
-      "Modern Design System",
-      "Figma to Code",
-    ],
-
-    github: "https://github.com/pohh09/react-design-system.git",
-    live: "https://reactdesignsystem.vercel.app/",
-    figma: "https://www.figma.com/design/q3ND2vCKyM6q9ckcTkCd1E/Design-Systems?t=3eeIRiZMSmXrxYRf-1",
-  },
-
-  {
-    id: 4,
     title: "Personal Developer Portfolio",
     subtitle: "Interactive Engineering Portfolio",
+    projectType: "Portfolio Project",
     description:
       "A modern developer portfolio built with Next.js 15, TypeScript, Tailwind CSS, and Framer Motion. Showcases full-stack applications, interactive devkit consoles, design-to-code workflows, and high-performance micro-interactions.",
-
+    problem:
+      "Standard portfolio templates often lack personality, interactive performance, and balanced presentation for both engineering recruiters and freelance clients. Built from scratch to demonstrate full-stack capabilities, design fidelity, and clean code.",
     image: "/projects/portfolio-showcase.png",
-
     technologies: [
       "Next.js 15",
       "React 19",
@@ -182,46 +159,43 @@ export const projects: Project[] = [
       "Tailwind CSS",
       "Framer Motion",
     ],
-
     features: [
       "Dynamic Intro Splash Experience",
       "Interactive Developer Console",
-      "Repeatable Scroll Triggers",
-      "Ultra-Wide 85% Responsive Canvas",
+      "Repeatable Scroll Triggers & GSAP",
+      "Ultra-Wide Responsive Canvas",
       "Zero-Scrollbar Cyber-Luxe Theme",
       "100% Lighthouse Performance",
     ],
-
     github: "https://github.com/pohh09",
     live: "https://poojadaki-portfoliowebsite.vercel.app/",
   },
 
   {
-    id: 5,
+    id: 4,
     title: "Gym Website",
     subtitle: "Frontend React Application",
+    projectType: "Portfolio Project",
     description:
       "A modern and responsive fitness website built with React and Tailwind CSS. Designed to showcase gym services, membership plans, trainers, and interactive fitness tools with a mobile-first user experience.",
-
+    problem:
+      "Fitness centers need high-converting, mobile-friendly web presences that help prospective members explore class schedules, calculate BMI, evaluate membership tiers, and connect easily with trainers.",
     image: "/projects/gym.png",
-
     technologies: [
       "React",
       "Tailwind CSS",
       "JavaScript",
       "Responsive Design",
     ],
-
     features: [
       "Responsive Landing Page",
-      "Membership Plans",
-      "Trainer Profiles",
-      "BMI Calculator",
-      "Class Schedule",
-      "Mobile-First Design",
+      "Membership Plans & Tiers",
+      "Trainer Profiles Showcase",
+      "Interactive BMI Calculator",
+      "Weekly Class Schedule",
+      "Mobile-First Responsive Layout",
     ],
-
     github: "https://github.com/pohh09/gym-website.git",
     live: "https://gym-website-three-sable.vercel.app/",
-  }
+  },
 ];
