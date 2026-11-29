@@ -80,6 +80,10 @@ export default function Services() {
           detail: { service: serviceTitle },
         })
       );
+      const contactSection = document.getElementById("contact");
+      if (contactSection) {
+        contactSection.scrollIntoView({ behavior: "smooth" });
+      }
     }
   };
 
@@ -147,8 +151,8 @@ export default function Services() {
           </p>
         </div>
 
-        {/* Services Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+        {/* Services Cards Grid (Strict 3 columns on desktop, 1 on mobile) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-stretch">
           {services.map((service: Service, idx: number) => {
             const Icon = service.icon;
             return (
@@ -157,7 +161,7 @@ export default function Services() {
                 ref={(el) => {
                   cardsRef.current[idx] = el;
                 }}
-                className="group relative rounded-[22px] sm:rounded-[24px] p-6 sm:p-7 border-2 border-[#F0DCE3] bg-gradient-to-br from-white via-[#FFFDFD] to-[#FAF6FE] shadow-[0_8px_24px_-8px_rgba(232,93,139,0.12)] hover:-translate-y-1 hover:shadow-[0_14px_32px_-6px_rgba(232,93,139,0.18)] hover:border-[#F29AB2] transition-all duration-300 flex flex-col justify-between"
+                className="group relative rounded-[22px] sm:rounded-[24px] p-6 sm:p-7 border-2 border-[#F0DCE3] bg-gradient-to-br from-white via-[#FFFDFD] to-[#FAF6FE] shadow-[0_8px_24px_-8px_rgba(232,93,139,0.12)] hover:-translate-y-1 hover:shadow-[0_14px_32px_-6px_rgba(232,93,139,0.18)] hover:border-[#F29AB2] transition-all duration-300 flex flex-col justify-between h-full"
               >
                 {/* Top Subtle Stripe */}
                 <div
