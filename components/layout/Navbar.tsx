@@ -8,7 +8,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Skills", href: "#skills" },
+  { name: "Tech Stack", href: "#skills" },
   { name: "Projects", href: "#projects" },
   { name: "Services", href: "#services" },
   { name: "Contact", href: "#contact" },
@@ -173,7 +173,7 @@ export default function Navbar() {
               </motion.div>
 
               <div className="flex flex-col justify-center min-w-0">
-                <div className="flex items-center gap-1 leading-tight">
+                <div className="flex items-center leading-tight">
                   <motion.span
                     animate={easterEggActive ? { scale: [1, 1.08, 1] } : {}}
                     transition={{ duration: 0.35 }}
@@ -181,7 +181,6 @@ export default function Navbar() {
                   >
                     Pooja Daki
                   </motion.span>
-                  <span className="text-[#FF527B] font-kalam text-sm">♡</span>
                 </div>
                 <span className="text-[7.5px] sm:text-[9px] font-mono font-extrabold uppercase tracking-wider sm:tracking-widest text-[#E85D8B] leading-none truncate">
                   Full Stack Dev
