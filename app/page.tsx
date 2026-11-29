@@ -1,10 +1,9 @@
 import Navbar from "@/components/layout/Navbar";
 import Hero from "@/components/sections/Hero";
 import About from "@/components/sections/About";
+import TechStack from "@/components/sections/TechStack";
 import FeaturedProjects from "@/components/sections/FeaturedProjects";
 import Services from "@/components/sections/Services";
-import HowIWork from "@/components/sections/HowIWork";
-import TechStack from "@/components/sections/TechStack";
 import Contact from "@/components/sections/Contact";
 import Footer from "@/components/layout/Footer";
 
@@ -14,12 +13,17 @@ export default function Home() {
       <Navbar />
 
       <main className="w-full relative overflow-x-clip">
+        {/* 1. Hero */}
         <Hero />
+        {/* 2. About */}
         <About />
-        <FeaturedProjects />
-        <Services />
-        <HowIWork />
+        {/* 3. Tech Stack */}
         <TechStack />
+        {/* 4. Projects */}
+        <FeaturedProjects />
+        {/* 5. Services */}
+        <Services />
+        {/* 6. Contact */}
         <Contact />
       </main>
 
