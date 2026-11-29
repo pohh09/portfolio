@@ -78,10 +78,10 @@ export default function Hero() {
               {/* Main Heading */}
               <h1
                 ref={headingRef}
-                className="opacity-0 font-kalam font-bold text-[#542B43] text-4xl sm:text-5xl lg:text-6xl xl:text-[4.1rem] leading-[1.1] tracking-tight mb-5 sm:mb-6"
+                className="opacity-0 font-kalam font-bold text-[#542B43] text-4xl sm:text-5xl lg:text-6xl xl:text-[3.9rem] leading-[1.15] tracking-tight mb-5 sm:mb-6"
               >
-                Full Stack Developer{" "}
-                <span className="text-[#E94F83]">building modern digital experiences.</span>
+                Building modern{" "}
+                <span className="text-[#E94F83]">digital experiences.</span>
               </h1>
 
               {/* Description */}
