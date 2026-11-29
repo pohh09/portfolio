@@ -63,11 +63,11 @@ export default function Hero() {
         <span className="hero-sparkle pointer-events-none absolute bottom-16 left-[38%] text-xl text-[#82D9A7] opacity-0">★</span>
 
         {/* ── Content Grid (Two-Column Layout) ─────────────────────────────────── */}
-        <div className="relative z-10 mx-auto w-[94%] sm:w-[90%] max-w-[1500px] px-2 sm:px-4 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div className="relative z-10 mx-auto w-[94%] sm:w-[90%] max-w-[1550px] px-2 sm:px-4 lg:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 xl:gap-10 items-center">
 
-            {/* ──────────── LEFT COLUMN — CONTENT (6 cols) ──────────── */}
-            <div className="lg:col-span-6 xl:col-span-6 flex flex-col justify-center text-left">
+            {/* ──────────── LEFT COLUMN — CONTENT ──────────── */}
+            <div className="lg:col-span-6 xl:col-span-5 flex flex-col justify-center text-left">
               {/* Small introduction */}
               <div ref={badgeRef} className="opacity-0 mb-3 sm:mb-4 flex items-center gap-2">
                 <span className="font-kalam text-xl sm:text-2xl text-[#542B43] font-bold tracking-wide">
@@ -151,23 +151,23 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* ──────────── RIGHT COLUMN — DEVELOPER ILLUSTRATION (6 cols) ──────────── */}
+            {/* ──────────── RIGHT COLUMN — DEVELOPER ILLUSTRATION ──────────── */}
             <div
               ref={photoRef}
-              className="lg:col-span-6 xl:col-span-6 flex justify-center lg:justify-end items-center opacity-0 mt-6 lg:mt-0"
+              className="lg:col-span-6 xl:col-span-7 flex justify-center lg:justify-end items-center opacity-0 mt-6 lg:mt-0"
             >
-              <div className="relative w-full max-w-[580px] xl:max-w-[650px] flex items-center justify-center lg:justify-end">
+              <div className="relative w-full max-w-[620px] sm:max-w-[680px] lg:max-w-[720px] xl:max-w-[820px] 2xl:max-w-[880px] flex items-center justify-center lg:justify-end">
                 {/* Subtle soft ambient glow behind the character */}
-                <div className="absolute inset-4 rounded-full bg-gradient-to-tr from-[#FFD6E5]/70 via-[#FFF0F4]/60 to-[#FFE8D0]/50 opacity-80 blur-2xl -z-10" />
+                <div className="absolute inset-2 sm:inset-4 rounded-full bg-gradient-to-tr from-[#FFD6E5]/70 via-[#FFF0F4]/60 to-[#FFE8D0]/50 opacity-80 blur-2xl -z-10" />
 
-                <div className="relative w-full aspect-[1024/682] select-none">
+                <div className="relative w-full aspect-[1024/682] select-none transition-transform duration-300 hover:scale-[1.02]">
                   <Image
                     src="/hero-anime.png"
                     alt="Pooja Daki - Full Stack Developer Workspace Illustration"
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 500px, 650px"
+                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 720px, 880px"
                     priority
-                    className="object-contain drop-shadow-[0_12px_24px_rgba(233,79,131,0.18)]"
+                    className="object-contain drop-shadow-[0_16px_32px_rgba(233,79,131,0.2)]"
                   />
                 </div>
               </div>
