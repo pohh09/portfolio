@@ -163,14 +163,6 @@ export default function Services() {
                 }}
                 className="group relative rounded-[22px] sm:rounded-[24px] p-6 sm:p-7 border-2 border-[#F0DCE3] bg-gradient-to-br from-white via-[#FFFDFD] to-[#FAF6FE] shadow-[0_8px_24px_-8px_rgba(232,93,139,0.12)] hover:-translate-y-1 hover:shadow-[0_14px_32px_-6px_rgba(232,93,139,0.18)] hover:border-[#F29AB2] transition-all duration-300 flex flex-col justify-between h-full"
               >
-                {/* Top Subtle Stripe */}
-                <div
-                  className="absolute top-0 inset-x-0 h-1 transition-opacity duration-300 opacity-80 group-hover:opacity-100"
-                  style={{
-                    background: `linear-gradient(90deg, ${service.accentColor}, #F29AB2)`,
-                  }}
-                />
-
                 <div>
                   {/* Card Header */}
                   <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-[#F0DCE3]/80">
