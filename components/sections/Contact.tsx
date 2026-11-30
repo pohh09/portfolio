@@ -233,14 +233,14 @@ export default function Contact() {
                   </span>
                 </div>
 
-                <div className="py-1">
+                <div className="py-1 min-w-0">
                   <a
                     href={`mailto:${emailAddress}`}
-                    className="text-base sm:text-lg font-mono font-bold text-[#302535] hover:text-[#E85D8B] transition-colors truncate select-all flex items-center gap-1.5 group/mail"
+                    className="text-xs xs:text-sm sm:text-base lg:text-lg font-mono font-bold text-[#302535] hover:text-[#E85D8B] transition-colors truncate select-all flex items-center gap-1.5 group/mail"
                     title="Click to send an email"
                   >
-                    <span>{emailAddress}</span>
-                    <ArrowUpRight size={15} className="text-[#A396A3] group-hover/mail:text-[#E85D8B] transition-transform group-hover/mail:translate-x-0.5 group-hover/mail:-translate-y-0.5" />
+                    <span className="truncate">{emailAddress}</span>
+                    <ArrowUpRight size={14} className="shrink-0 text-[#A396A3] group-hover/mail:text-[#E85D8B] transition-transform group-hover/mail:translate-x-0.5 group-hover/mail:-translate-y-0.5" />
                   </a>
                 </div>
               </div>
@@ -282,17 +282,17 @@ export default function Contact() {
                 <span className="text-xs font-kalam text-[#E85D8B]">find me online ↗</span>
               </div>
 
-              <div className="grid grid-cols-3 gap-2.5">
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5">
                 <a
                   href="https://github.com/pohh09"
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub Profile"
-                  className="group flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl bg-[#F3F1F5] text-[#302535] border border-[#E2DCE6] text-xs font-bold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#302535] hover:text-white"
+                  className="group flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 sm:py-2.5 rounded-2xl bg-[#F3F1F5] text-[#302535] border border-[#E2DCE6] text-[11px] sm:text-xs font-bold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#302535] hover:text-white min-w-0"
                 >
-                  <FaGithub size={14} />
-                  <span>GitHub</span>
-                  <ArrowUpRight size={11} className="opacity-60 group-hover:opacity-100 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <FaGithub size={13} className="shrink-0" />
+                  <span className="truncate">GitHub</span>
+                  <ArrowUpRight size={10} className="shrink-0 opacity-60 group-hover:opacity-100 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
 
                 <a
@@ -300,21 +300,21 @@ export default function Contact() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn Profile"
-                  className="group flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl bg-[#EBF5FF] text-[#0A66C2] border border-[#D0E7FF] text-xs font-bold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A66C2] hover:text-white"
+                  className="group flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 sm:py-2.5 rounded-2xl bg-[#EBF5FF] text-[#0A66C2] border border-[#D0E7FF] text-[11px] sm:text-xs font-bold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#0A66C2] hover:text-white min-w-0"
                 >
-                  <FaLinkedin size={14} />
-                  <span>LinkedIn</span>
-                  <ArrowUpRight size={11} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <FaLinkedin size={13} className="shrink-0" />
+                  <span className="truncate">LinkedIn</span>
+                  <ArrowUpRight size={10} className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
 
                 <a
                   href={`mailto:${emailAddress}`}
                   aria-label="Send direct email"
-                  className="group flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-2xl bg-[#FFE8EE] text-[#E85D8B] border border-[#FFD0DC] text-xs font-bold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E85D8B] hover:text-white"
+                  className="group flex items-center justify-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-2 sm:py-2.5 rounded-2xl bg-[#FFE8EE] text-[#E85D8B] border border-[#FFD0DC] text-[11px] sm:text-xs font-bold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#E85D8B] hover:text-white min-w-0"
                 >
-                  <Mail size={14} />
-                  <span>Email</span>
-                  <ArrowUpRight size={11} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  <Mail size={13} className="shrink-0" />
+                  <span className="truncate">Email</span>
+                  <ArrowUpRight size={10} className="shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </a>
               </div>
 
@@ -332,52 +332,52 @@ export default function Contact() {
           <div className="lg:col-span-7 flex">
             <div
               ref={formCardRef}
-              className="relative w-full rounded-[24px] sm:rounded-[28px] bg-white border-2 border-[#F0DCE3] p-5 sm:p-6 lg:p-7 shadow-[0_14px_40px_-12px_rgba(232,93,139,0.12)] flex flex-col justify-between will-change-transform"
+              className="relative w-full rounded-[24px] sm:rounded-[28px] bg-white border-2 border-[#F0DCE3] p-4 xs:p-5 sm:p-6 lg:p-7 shadow-[0_14px_40px_-12px_rgba(232,93,139,0.12)] flex flex-col justify-between will-change-transform"
             >
-              <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#F0DCE3]">
-                <div className="flex items-center gap-2">
-                  <div className="flex items-center gap-1.5">
+              <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 pb-3 mb-4 border-b border-[#F0DCE3] min-w-0">
+                <div className="flex items-center gap-2 min-w-0">
+                  <div className="flex items-center gap-1.5 shrink-0">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#E85D8B]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#FAD074]" />
                     <span className="h-2.5 w-2.5 rounded-full bg-[#82D9A7]" />
                   </div>
-                  <span className="text-xs font-mono font-bold text-[#302535] pl-1.5">
+                  <span className="text-[11px] sm:text-xs font-mono font-bold text-[#302535] pl-1 truncate">
                     send_message.tsx
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full bg-[#FFF5F7] border border-[#F8D2D9] text-[#E85D8B] text-xs font-mono font-bold shadow-2xs">
-                  <MessageSquare size={11} />
+                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-0.5 rounded-full bg-[#FFF5F7] border border-[#F8D2D9] text-[#E85D8B] text-[11px] sm:text-xs font-mono font-bold shadow-2xs shrink-0 whitespace-nowrap">
+                  <MessageSquare size={11} className="shrink-0" />
                   <span>Start Conversation</span>
                 </div>
               </div>
 
               {/* Inquiry Type Toggle: Freelance vs Recruitment */}
-              <div className="grid grid-cols-2 gap-2 p-1 rounded-2xl bg-[#FFF5F7] border border-[#F8D2D9] mb-4">
+              <div className="grid grid-cols-2 gap-1.5 sm:gap-2 p-1 rounded-2xl bg-[#FFF5F7] border border-[#F8D2D9] mb-4">
                 <button
                   type="button"
                   onClick={() => setInquiryType("freelance")}
-                  className={`py-2 px-3 rounded-xl text-xs sm:text-[13px] font-bold font-kalam transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${
+                  className={`py-2 px-2 sm:px-3 rounded-xl text-[11px] xs:text-xs sm:text-[13px] font-bold font-kalam transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer active:scale-95 text-center leading-tight min-w-0 ${
                     inquiryType === "freelance"
                       ? "bg-white text-[#E85D8B] shadow-2xs border border-[#F8D2D9]"
                       : "text-[#756875] hover:text-[#E85D8B]"
                   }`}
                 >
-                  <Briefcase size={14} className={inquiryType === "freelance" ? "text-[#E85D8B]" : "text-[#A396A3]"} />
-                  <span>Freelance Project Inquiry</span>
+                  <Briefcase size={13} className={`shrink-0 ${inquiryType === "freelance" ? "text-[#E85D8B]" : "text-[#A396A3]"}`} />
+                  <span className="truncate">Freelance Project</span>
                 </button>
 
                 <button
                   type="button"
                   onClick={() => setInquiryType("recruitment")}
-                  className={`py-2 px-3 rounded-xl text-xs sm:text-[13px] font-bold font-kalam transition-all flex items-center justify-center gap-1.5 cursor-pointer active:scale-95 ${
+                  className={`py-2 px-2 sm:px-3 rounded-xl text-[11px] xs:text-xs sm:text-[13px] font-bold font-kalam transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer active:scale-95 text-center leading-tight min-w-0 ${
                     inquiryType === "recruitment"
                       ? "bg-white text-[#E85D8B] shadow-2xs border border-[#F8D2D9]"
                       : "text-[#756875] hover:text-[#E85D8B]"
                   }`}
                 >
-                  <Building size={14} className={inquiryType === "recruitment" ? "text-[#E85D8B]" : "text-[#A396A3]"} />
-                  <span>Job / Recruitment Opportunity</span>
+                  <Building size={13} className={`shrink-0 ${inquiryType === "recruitment" ? "text-[#E85D8B]" : "text-[#A396A3]"}`} />
+                  <span className="truncate">Job Opportunity</span>
                 </button>
               </div>
 
