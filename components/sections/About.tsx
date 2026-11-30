@@ -120,97 +120,39 @@ export default function About() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 xl:gap-16 items-center">
 
-          {/* LEFT: Profile Picture with Layered Circular Pink Waves Background */}
+          {/* LEFT: Profile Picture with Organic Wavy Pink Background (Same as shared image) */}
           <div ref={photoRef} className="lg:col-span-5 flex justify-center items-center">
-            <div className="relative w-[300px] h-[300px] xs:w-[340px] xs:h-[340px] sm:w-[380px] sm:h-[380px] lg:w-[410px] lg:h-[410px] flex items-center justify-center select-none">
+            <div className="relative w-[320px] h-[360px] xs:w-[350px] xs:h-[395px] sm:w-[380px] sm:h-[430px] lg:w-[410px] lg:h-[460px] flex items-center justify-center select-none">
               
-              {/* Concentric Pink Circular Waves Background */}
-              <div className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none">
-                <svg
-                  viewBox="0 0 400 400"
-                  className="w-full h-full filter drop-shadow-[0_12px_32px_rgba(232,93,139,0.2)]"
-                  fill="none"
-                  xmlns="http://www.w3.org/2000/svg"
-                >
-                  <defs>
-                    <linearGradient id="wavePinkOuter" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FFF0F5" />
-                      <stop offset="100%" stopColor="#FFE4EE" />
-                    </linearGradient>
-                    <linearGradient id="wavePinkMid" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FFE0EB" />
-                      <stop offset="100%" stopColor="#FFD2E2" />
-                    </linearGradient>
-                    <linearGradient id="wavePinkInner" x1="0%" y1="0%" x2="100%" y2="100%">
-                      <stop offset="0%" stopColor="#FFC8DA" />
-                      <stop offset="100%" stopColor="#FFB8CE" />
-                    </linearGradient>
-                  </defs>
-
-                  {/* Outer Wave Circle */}
-                  <path
-                    d="M 373.0 200.0 Q 394.0 234.2 362.6 259.2 Q 370.6 298.5 332.5 311.2 Q 326.6 350.9 286.5 349.8 Q 267.4 385.1 230.0 370.4 Q 200.0 397.0 170.0 370.4 Q 132.6 385.1 113.5 349.8 Q 73.4 350.9 67.5 311.2 Q 29.4 298.5 37.4 259.2 Q 6.0 234.2 27.0 200.0 Q 6.0 165.8 37.4 140.8 Q 29.4 101.5 67.5 88.8 Q 73.4 49.1 113.5 50.2 Q 132.6 14.9 170.0 29.6 Q 200.0 3.0 230.0 29.6 Q 267.4 14.9 286.5 50.2 Q 326.6 49.1 332.5 88.8 Q 370.6 101.5 362.6 140.8 Q 394.0 165.8 373.0 200.0 Z"
-                    fill="url(#wavePinkOuter)"
-                    stroke="#F8BFD0"
-                    strokeWidth="2"
-                    opacity="0.85"
+              {/* Organic Wavy Pink Background Shape */}
+              <div className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none -z-0">
+                <div className="relative w-full h-full transition-transform duration-700 hover:scale-[1.02]">
+                  <Image
+                    src="/images/about-wavy-blob.png"
+                    alt="Wavy pink background"
+                    fill
+                    sizes="(max-width: 640px) 350px, 410px"
+                    className="object-contain filter drop-shadow-[0_14px_32px_rgba(232,93,139,0.22)]"
+                    priority
                   />
-
-                  {/* Middle Wave Circle */}
-                  <path
-                    d="M 345.0 200.0 Q 360.9 236.7 330.6 262.9 Q 329.0 302.9 290.4 313.4 Q 271.6 348.7 232.3 341.4 Q 200.0 365.0 167.7 341.4 Q 128.4 348.7 109.6 313.4 Q 71.0 302.9 69.4 262.9 Q 39.1 236.7 55.0 200.0 Q 39.1 163.3 69.4 137.1 Q 71.0 97.1 109.6 86.6 Q 128.4 51.3 167.7 58.6 Q 200.0 35.0 232.3 58.6 Q 271.6 51.3 290.4 86.6 Q 329.0 97.1 330.6 137.1 Q 360.9 163.3 345.0 200.0 Z"
-                    fill="url(#wavePinkMid)"
-                    stroke="#F29AB2"
-                    strokeWidth="2"
-                  />
-
-                  {/* Inner Wave Circle */}
-                  <path
-                    d="M 317.0 200.0 Q 328.5 234.4 301.3 258.5 Q 294.0 294.0 258.5 301.3 Q 234.4 328.5 200.0 317.0 Q 165.6 328.5 141.5 301.3 Q 106.0 294.0 98.7 258.5 Q 71.5 234.4 83.0 200.0 Q 71.5 165.6 98.7 141.5 Q 106.0 106.0 141.5 98.7 Q 165.6 71.5 200.0 83.0 Q 234.4 71.5 258.5 98.7 Q 294.0 106.0 301.3 141.5 Q 328.5 165.6 317.0 200.0 Z"
-                    fill="url(#wavePinkInner)"
-                    stroke="#E85D8B"
-                    strokeWidth="2"
-                  />
-
-                  {/* Ripple Wave Circle Rings */}
-                  <circle
-                    cx="200"
-                    cy="200"
-                    r="132"
-                    fill="none"
-                    stroke="#E85D8B"
-                    strokeWidth="1.5"
-                    strokeDasharray="4 5"
-                    opacity="0.45"
-                  />
-                  <circle
-                    cx="200"
-                    cy="200"
-                    r="172"
-                    fill="none"
-                    stroke="#E85D8B"
-                    strokeWidth="1.2"
-                    strokeDasharray="3 6"
-                    opacity="0.3"
-                  />
-                </svg>
+                </div>
               </div>
 
-              {/* Circular Profile Picture */}
-              <div className="relative z-10 w-48 h-48 xs:w-52 xs:h-52 sm:w-56 sm:h-56 rounded-full overflow-hidden border-[5px] border-white shadow-[0_14px_36px_rgba(232,93,139,0.25)] ring-2 ring-[#FFB6CC] bg-white group">
+              {/* Circular Profile Picture Centered Inside Wavy Background */}
+              <div className="relative z-10 w-48 h-48 xs:w-52 xs:h-52 sm:w-56 sm:h-56 lg:w-60 lg:h-60 rounded-full overflow-hidden border-[5px] border-white shadow-[0_12px_32px_rgba(232,93,139,0.25)] ring-2 ring-[#FFB6CC] bg-white group">
                 <Image
                   src="/images/pooja-profile.webp"
                   alt="Pooja profile photo"
                   fill
-                  sizes="(max-width: 640px) 210px, 230px"
+                  sizes="(max-width: 640px) 210px, 240px"
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
                   priority
                 />
               </div>
 
               {/* Whimsical sparkle accents */}
-              <span className="absolute top-2 right-4 text-[#E85D8B] text-lg pointer-events-none select-none animate-float-slow opacity-90">✦</span>
-              <span className="absolute bottom-4 left-3 text-[#FAD074] text-base pointer-events-none select-none animate-float-slow opacity-90">★</span>
+              <span className="absolute top-4 right-5 text-[#E85D8B] text-lg pointer-events-none select-none animate-float-slow opacity-90">✦</span>
+              <span className="absolute bottom-6 left-5 text-[#FAD074] text-base pointer-events-none select-none animate-float-slow opacity-90">★</span>
             </div>
           </div>
 
