@@ -1,21 +1,39 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { ArrowRight, Download, Send } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import { gsap } from "@/lib/animations/gsapSetup";
 
+const rotatingTitles = [
+  "Full Stack Developer",
+  "MERN Stack",
+  "React",
+  "Next.js",
+  "Frontend",
+];
+
 export default function Hero() {
   const containerRef = useRef<HTMLDivElement>(null);
   const badgeRef = useRef<HTMLDivElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
+  const rotatorRef = useRef<HTMLDivElement>(null);
   const descRef = useRef<HTMLParagraphElement>(null);
   const ctaRef = useRef<HTMLDivElement>(null);
   const socialRef = useRef<HTMLDivElement>(null);
   const photoRef = useRef<HTMLDivElement>(null);
+
+  const [titleIndex, setTitleIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setTitleIndex((prev) => (prev + 1) % rotatingTitles.length);
+    }, 2500);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -25,7 +43,8 @@ export default function Hero() {
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
       tl.fromTo(badgeRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 })
         .fromTo(headingRef.current, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6 }, "-=0.2")
-        .fromTo(descRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, "-=0.3")
+        .fromTo(rotatorRef.current, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, "-=0.25")
+        .fromTo(descRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, "-=0.2")
         .fromTo(ctaRef.current, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, "-=0.25")
         .fromTo(socialRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, "-=0.2")
         .fromTo(photoRef.current, { opacity: 0, scale: 0.94, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.7 }, "-=0.5");
@@ -78,11 +97,32 @@ export default function Hero() {
               {/* Main Heading */}
               <h1
                 ref={headingRef}
-                className="opacity-0 font-kalam font-bold text-[#542B43] text-4xl sm:text-5xl lg:text-6xl xl:text-[3.9rem] leading-[1.15] tracking-tight mb-5 sm:mb-6"
+                className="opacity-0 font-kalam font-bold text-[#542B43] text-4xl sm:text-5xl lg:text-6xl xl:text-[3.9rem] leading-[1.15] tracking-tight mb-3 sm:mb-4"
               >
                 Building modern{" "}
                 <span className="text-[#E94F83]">digital experiences.</span>
               </h1>
+
+              {/* Dynamic Rotating Roles Pill */}
+              <div ref={rotatorRef} className="opacity-0 mb-6 sm:mb-7 flex items-center gap-2">
+                <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/90 border border-[#F8D2D9] shadow-2xs backdrop-blur-sm">
+                  <span className="h-2 w-2 rounded-full bg-[#E94F83] animate-ping shrink-0" />
+                  <div className="h-6 min-w-[170px] sm:min-w-[210px] flex items-center overflow-hidden">
+                    <AnimatePresence mode="wait">
+                      <motion.span
+                        key={rotatingTitles[titleIndex]}
+                        initial={{ opacity: 0, y: 6 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        exit={{ opacity: 0, y: -6 }}
+                        transition={{ duration: 0.45, ease: "easeInOut" }}
+                        className="font-mono text-xs sm:text-sm font-bold text-[#E94F83] tracking-wide whitespace-nowrap"
+                      >
+                        {rotatingTitles[titleIndex]}
+                      </motion.span>
+                    </AnimatePresence>
+                  </div>
+                </div>
+              </div>
 
               {/* Description */}
               <p
