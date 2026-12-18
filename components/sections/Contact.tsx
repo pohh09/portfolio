@@ -222,6 +222,24 @@ export default function Contact() {
           <p className="mt-2 text-xs sm:text-sm lg:text-base text-[#756875] font-normal leading-relaxed">
             Looking for a dedicated <strong className="text-[#302535] font-bold">Full-Stack or Frontend Developer</strong> for full-time opportunities or freelance web projects? My inbox is always open.
           </p>
+
+          {/* Compact 3-Step Process Strip */}
+          <div className="mt-4 inline-flex flex-wrap items-center gap-2 sm:gap-3 rounded-2xl sm:rounded-full border border-[#F0DCE3] bg-white px-3.5 py-2 text-xs font-medium text-[#5A4D5D] shadow-2xs">
+            <span className="inline-flex items-center gap-1.5">
+              <span className="font-mono font-bold text-[#C82D62]">01.</span>
+              <span className="font-bold text-[#302535]">Share Your Idea</span>
+            </span>
+            <span className="text-[#D8C7D0]">→</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="font-mono font-bold text-[#C82D62]">02.</span>
+              <span className="font-bold text-[#302535]">Discuss &amp; Plan</span>
+            </span>
+            <span className="text-[#D8C7D0]">→</span>
+            <span className="inline-flex items-center gap-1.5">
+              <span className="font-mono font-bold text-[#C82D62]">03.</span>
+              <span className="font-bold text-[#302535]">Build &amp; Deliver</span>
+            </span>
+          </div>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-10 items-stretch">

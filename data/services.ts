@@ -5,6 +5,12 @@ import {
   LucideIcon,
 } from "lucide-react";
 
+export type ServiceExample = {
+  title: string;
+  liveUrl: string;
+  label?: string;
+};
+
 export type Service = {
   id: string;
   number: string;
@@ -12,6 +18,7 @@ export type Service = {
   category: string;
   description: string;
   deliverables: string[];
+  examples: ServiceExample[];
   icon: LucideIcon;
   badge: string;
   tagBg: string;
@@ -27,12 +34,23 @@ export const services: Service[] = [
     title: "Website Development",
     category: "Full-Stack & Business Web",
     description:
-      "End-to-end website engineering combining modern business landing pages, responsive personal portfolios, and scalable full-stack web applications with authentication, databases, and custom APIs.",
+      "End-to-end website engineering combining business websites, personal portfolios, and full-stack applications with authentication, databases, and custom APIs.",
     deliverables: [
-      "Modern business websites & corporate landing pages",
-      "Developer & personal portfolio websites",
-      "Custom full-stack web applications & dashboards",
-      "Authentication, API & database integrations",
+      "Business websites & personal portfolios",
+      "Full-stack web applications & dashboards",
+      "Authentication, REST APIs & database setup",
+    ],
+    examples: [
+      {
+        title: "GetHired Career Platform",
+        liveUrl: "https://gethired-aicareerplatform.vercel.app/",
+        label: "Full-Stack App",
+      },
+      {
+        title: "Developer Portfolio",
+        liveUrl: "https://poojadaki-portfoliowebsite.vercel.app/",
+        label: "Portfolio Site",
+      },
     ],
     icon: Globe,
     badge: "BUSINESS & FULL-STACK",
@@ -47,12 +65,23 @@ export const services: Service[] = [
     title: "Landing Page Development",
     category: "High-Conversion Sales Pages",
     description:
-      "Performance-driven, high-converting landing pages tailored for startups, product launches, SaaS debuts, and targeted lead generation campaigns with optimized layout architecture.",
+      "Performance-driven, high-converting landing pages tailored for startups, product websites, and SaaS launches with clean responsive layouts.",
     deliverables: [
-      "Startup landing pages",
-      "Product landing pages",
-      "Lead-generation landing pages",
-      "Conversion-focused layouts & quick turnaround",
+      "Startup & SaaS landing pages",
+      "Product showcase websites",
+      "Conversion-focused sections & fast load times",
+    ],
+    examples: [
+      {
+        title: "Gym Fitness Website",
+        liveUrl: "https://gym-website-three-sable.vercel.app/",
+        label: "Product Site",
+      },
+      {
+        title: "Nyra AI Workspace",
+        liveUrl: "https://nyra-ai-chatbot.vercel.app/",
+        label: "AI Product",
+      },
     ],
     icon: Rocket,
     badge: "STARTUPS & CONVERSIONS",
@@ -67,12 +96,23 @@ export const services: Service[] = [
     title: "Website Redesign",
     category: "Modernization & Performance",
     description:
-      "Modernizing outdated websites with refreshed user interfaces, fluid mobile-first responsive improvements, clean codebases, and frontend performance optimizations.",
+      "Modern UI redesigns for outdated websites with mobile-first responsive improvements, clean component architecture, and frontend performance optimization.",
     deliverables: [
-      "Modernizing outdated websites",
-      "UI improvements & design system refreshes",
-      "Responsive design improvements for all screens",
-      "Frontend performance & speed optimization",
+      "Modern UI redesigns & design systems",
+      "Mobile-first responsive improvements",
+      "Frontend speed & SEO optimization",
+    ],
+    examples: [
+      {
+        title: "React Design System",
+        liveUrl: "https://reactdesignsystem.vercel.app/",
+        label: "UI System",
+      },
+      {
+        title: "Portfolio UI Refresh",
+        liveUrl: "https://poojadaki-portfoliowebsite.vercel.app/",
+        label: "Next.js 15",
+      },
     ],
     icon: RefreshCw,
     badge: "REDESIGN & MODERNIZATION",

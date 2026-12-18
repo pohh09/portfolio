@@ -8,20 +8,20 @@ export const navigation = [
     href: "#about",
   },
   {
-    name: "Services",
-    href: "#services",
+    name: "Tech Stack",
+    href: "#skills",
   },
   {
     name: "Projects",
     href: "#projects",
   },
   {
-    name: "How I Work",
-    href: "#how-i-work",
+    name: "Services",
+    href: "#services",
   },
   {
-    name: "Tech Stack",
-    href: "#skills",
+    name: "Concepts",
+    href: "#concepts",
   },
   {
     name: "Contact",

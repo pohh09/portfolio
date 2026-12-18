@@ -8,9 +8,9 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Services", href: "#services" },
-  { name: "Projects", href: "#projects" },
   { name: "Tech Stack", href: "#skills" },
+  { name: "Projects", href: "#projects" },
+  { name: "Services", href: "#services" },
   { name: "Contact", href: "#contact" },
 ];
 

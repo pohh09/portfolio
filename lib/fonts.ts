@@ -1,50 +1,61 @@
-import {
-  Nunito,
-  Kalam,
-  Caveat,
-  Outfit,
-  Plus_Jakarta_Sans,
-  JetBrains_Mono,
-} from "next/font/google";
+import localFont from "next/font/local";
 
-export const nunito = Nunito({
-  subsets: ["latin"],
-  weight: ["400", "600", "700", "800"],
+export const nunito = localFont({
+  src: "../app/fonts/nunito-latin.woff2",
+  weight: "200 1000",
+  style: "normal",
   variable: "--font-nunito",
   display: "swap",
 });
 
-export const kalam = Kalam({
-  subsets: ["latin"],
-  weight: ["400", "700"],
+export const kalam = localFont({
+  src: [
+    {
+      path: "../app/fonts/kalam-400-latin.woff2",
+      weight: "400",
+      style: "normal",
+    },
+    {
+      path: "../app/fonts/kalam-700-latin.woff2",
+      weight: "700",
+      style: "normal",
+    },
+  ],
   variable: "--font-kalam",
   display: "swap",
 });
 
-export const caveat = Caveat({
-  subsets: ["latin"],
-  weight: ["600", "700"],
+export const caveat = localFont({
+  src: "../app/fonts/caveat-latin.woff2",
+  weight: "400 700",
+  style: "normal",
   variable: "--font-caveat",
   display: "swap",
+  preload: false,
 });
 
-export const outfit = Outfit({
-  subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
+export const outfit = localFont({
+  src: "../app/fonts/outfit-latin.woff2",
+  weight: "100 900",
+  style: "normal",
   variable: "--font-outfit",
   display: "swap",
+  preload: false,
 });
 
-export const jakarta = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["600", "700", "800"],
+export const jakarta = localFont({
+  src: "../app/fonts/plus-jakarta-sans-latin.woff2",
+  weight: "200 800",
+  style: "normal",
   variable: "--font-jakarta",
   display: "swap",
+  preload: false,
 });
 
-export const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+export const jetbrainsMono = localFont({
+  src: "../app/fonts/jetbrains-mono-latin.woff2",
+  weight: "100 800",
+  style: "normal",
   variable: "--font-mono",
   display: "swap",
 });
