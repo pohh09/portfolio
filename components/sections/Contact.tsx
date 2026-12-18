@@ -85,7 +85,7 @@ export default function Contact() {
           tl.fromTo(
             [leftColRef.current, formCardRef.current],
             { opacity: 0, y: 22 },
-            { opacity: 1, y: 0, duration: 0.6, stagger: 0.12 },
+            { opacity: 1, y: 0, duration: 0.6, stagger: 0.12, clearProps: "transform,opacity" },
             "-=0.3"
           );
         }
@@ -377,9 +377,9 @@ export default function Contact() {
           <div className="lg:col-span-7 flex">
             <div
               ref={formCardRef}
-              className="relative w-full rounded-[24px] sm:rounded-[28px] bg-white border-2 border-[#F0DCE3] p-4 xs:p-5 sm:p-6 lg:p-7 shadow-[0_14px_40px_-12px_rgba(232,93,139,0.12)] flex flex-col justify-between will-change-transform"
+              className="relative w-full rounded-[24px] sm:rounded-[28px] bg-white border-2 border-[#EAD4DC] p-4 xs:p-5 sm:p-6 lg:p-7 shadow-[0_14px_40px_-12px_rgba(232,93,139,0.14)] flex flex-col justify-between"
             >
-              <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 pb-3 mb-4 border-b border-[#F0DCE3] min-w-0">
+              <div className="flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 pb-3 mb-4 border-b border-[#EAD4DC] min-w-0">
                 <div className="flex items-center gap-2 min-w-0">
                   <div className="flex items-center gap-1.5 shrink-0">
                     <span className="h-2.5 w-2.5 rounded-full bg-[#E85D8B]" />
@@ -391,24 +391,24 @@ export default function Contact() {
                   </span>
                 </div>
 
-                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-0.5 rounded-full bg-[#FFF5F7] border border-[#F8D2D9] text-[#E85D8B] text-[11px] sm:text-xs font-mono font-bold shadow-2xs shrink-0 whitespace-nowrap">
+                <div className="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1 sm:py-0.5 rounded-full bg-[#FFF5F7] border border-[#F4C2CF] text-[#C82D62] text-[11px] sm:text-xs font-mono font-bold shadow-2xs shrink-0 whitespace-nowrap">
                   <MessageSquare size={11} className="shrink-0" />
                   <span>Start Conversation</span>
                 </div>
               </div>
 
               {/* Inquiry Type Toggle: Freelance vs Recruitment */}
-              <div className="grid grid-cols-2 gap-1.5 sm:gap-2 p-1 rounded-2xl bg-[#FFF5F7] border border-[#F8D2D9] mb-4">
+              <div className="grid grid-cols-2 gap-1.5 sm:gap-2 p-1 rounded-2xl bg-[#FFF5F7] border border-[#F4C2CF] mb-4">
                 <button
                   type="button"
                   onClick={() => setInquiryType("freelance")}
                   className={`py-2 px-2 sm:px-3 rounded-xl text-[11px] xs:text-xs sm:text-[13px] font-bold font-kalam transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer active:scale-95 text-center leading-tight min-w-0 ${
                     inquiryType === "freelance"
-                      ? "bg-white text-[#E85D8B] shadow-2xs border border-[#F8D2D9]"
-                      : "text-[#756875] hover:text-[#E85D8B]"
+                      ? "bg-white text-[#C82D62] shadow-2xs border border-[#F4C2CF]"
+                      : "text-[#5A4D5D] hover:text-[#C82D62]"
                   }`}
                 >
-                  <Briefcase size={13} className={`shrink-0 ${inquiryType === "freelance" ? "text-[#E85D8B]" : "text-[#A396A3]"}`} />
+                  <Briefcase size={13} className={`shrink-0 ${inquiryType === "freelance" ? "text-[#C82D62]" : "text-[#756875]"}`} />
                   <span className="truncate">Freelance Project</span>
                 </button>
 
@@ -417,11 +417,11 @@ export default function Contact() {
                   onClick={() => setInquiryType("recruitment")}
                   className={`py-2 px-2 sm:px-3 rounded-xl text-[11px] xs:text-xs sm:text-[13px] font-bold font-kalam transition-all flex items-center justify-center gap-1 sm:gap-1.5 cursor-pointer active:scale-95 text-center leading-tight min-w-0 ${
                     inquiryType === "recruitment"
-                      ? "bg-white text-[#E85D8B] shadow-2xs border border-[#F8D2D9]"
-                      : "text-[#756875] hover:text-[#E85D8B]"
+                      ? "bg-white text-[#C82D62] shadow-2xs border border-[#F4C2CF]"
+                      : "text-[#5A4D5D] hover:text-[#C82D62]"
                   }`}
                 >
-                  <Building size={13} className={`shrink-0 ${inquiryType === "recruitment" ? "text-[#E85D8B]" : "text-[#A396A3]"}`} />
+                  <Building size={13} className={`shrink-0 ${inquiryType === "recruitment" ? "text-[#C82D62]" : "text-[#756875]"}`} />
                   <span className="truncate">Job Opportunity</span>
                 </button>
               </div>
@@ -481,7 +481,7 @@ export default function Contact() {
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         placeholder="e.g. Alex Morgan"
-                        className="w-full rounded-xl border border-[#F0DCE3] bg-[#FFFDFC] px-3.5 py-2 text-[#302535] placeholder-[#A396A3] outline-none font-sans font-medium text-xs sm:text-sm transition-all focus:border-[#E85D8B] focus:ring-2 focus:ring-[#E85D8B]/15 shadow-2xs"
+                        className="w-full rounded-xl border border-[#E2C8D2] bg-white px-3.5 py-2 text-[#2E2234] placeholder-[#7B6D7D] outline-none font-sans font-medium text-xs sm:text-sm transition-all focus:border-[#D4336A] focus:ring-2 focus:ring-[#E85D8B]/20 shadow-2xs"
                       />
                     </div>
 
@@ -496,7 +496,7 @@ export default function Contact() {
                         value={email}
                         onChange={(e) => setEmail(e.target.value)}
                         placeholder="alex@company.com"
-                        className="w-full rounded-xl border border-[#F0DCE3] bg-[#FFFDFC] px-3.5 py-2 text-[#302535] placeholder-[#A396A3] outline-none font-sans font-medium text-xs sm:text-sm transition-all focus:border-[#E85D8B] focus:ring-2 focus:ring-[#E85D8B]/15 shadow-2xs"
+                        className="w-full rounded-xl border border-[#E2C8D2] bg-white px-3.5 py-2 text-[#2E2234] placeholder-[#7B6D7D] outline-none font-sans font-medium text-xs sm:text-sm transition-all focus:border-[#D4336A] focus:ring-2 focus:ring-[#E85D8B]/20 shadow-2xs"
                       />
                     </div>
                   </div>
@@ -505,10 +505,10 @@ export default function Contact() {
                   {inquiryType === "freelance" && (
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <label className="text-[11px] font-mono font-bold text-[#756875] uppercase tracking-wider">
+                        <label className="text-[11px] font-mono font-bold text-[#302535] uppercase tracking-wider">
                           Project Type
                         </label>
-                        <span className="text-[10px] font-kalam text-[#E85D8B]">what are we building? ✦</span>
+                        <span className="text-[10px] font-kalam font-bold text-[#C82D62]">what are we building? ✦</span>
                       </div>
 
                       <input type="hidden" name="project_type" value={selectedProjectType} />
@@ -524,8 +524,8 @@ export default function Contact() {
                               className={`
                                 px-3 py-1 rounded-full text-xs font-bold transition-all cursor-pointer shadow-2xs active:scale-95
                                 ${isSelected
-                                  ? "bg-[#E85D8B] text-white border border-[#E85D8B] shadow-xs"
-                                  : "bg-[#FFF9F6] text-[#302535] border border-[#F0DCE3] hover:border-[#E85D8B] hover:bg-[#FFF1EC]"
+                                  ? "bg-[#D4336A] text-white border border-[#D4336A] shadow-xs"
+                                  : "bg-[#FFF8F6] text-[#302535] border border-[#E2C8D2] hover:border-[#D4336A] hover:bg-[#FFF0F4]"
                                 }
                               `}
                             >
@@ -541,14 +541,14 @@ export default function Contact() {
                   {inquiryType === "recruitment" && (
                     <div>
                       <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#302535] mb-1">
-                        Company / Organization <span className="text-[#A396A3] font-normal lowercase">(optional)</span>
+                        Company / Organization <span className="text-[#756875] font-normal lowercase">(optional)</span>
                       </label>
                       <input
                         name="company"
                         value={company}
                         onChange={(e) => setCompany(e.target.value)}
                         placeholder="e.g. Acme Inc. / Tech Studio"
-                        className="w-full rounded-xl border border-[#F0DCE3] bg-[#FFFDFC] px-3.5 py-2 text-[#302535] placeholder-[#A396A3] outline-none font-sans font-medium text-xs sm:text-sm transition-all focus:border-[#E85D8B] focus:ring-2 focus:ring-[#E85D8B]/15 shadow-2xs"
+                        className="w-full rounded-xl border border-[#E2C8D2] bg-white px-3.5 py-2 text-[#2E2234] placeholder-[#7B6D7D] outline-none font-sans font-medium text-xs sm:text-sm transition-all focus:border-[#D4336A] focus:ring-2 focus:ring-[#E85D8B]/20 shadow-2xs"
                       />
                     </div>
                   )}
@@ -559,7 +559,7 @@ export default function Contact() {
                       <label className="block text-[11px] font-mono font-bold uppercase tracking-wider text-[#302535]">
                         Message <span className="text-[#E85D8B]">*</span>
                       </label>
-                      <span className="text-[#E85D8B] text-[11px] font-kalam select-none">
+                      <span className="text-[#C82D62] text-[11px] font-kalam font-bold select-none">
                         {inquiryType === "freelance" ? "tell me about your project ✦" : "tell me about the role ✦"}
                       </span>
                     </div>
@@ -575,7 +575,7 @@ export default function Contact() {
                           ? "Tell me about your project goals, required features, timeline, or estimated budget..."
                           : "Tell me about the engineering role, team, tech stack, and next steps..."
                       }
-                      className="w-full rounded-xl border border-[#F0DCE3] bg-[#FFFDFC] px-3.5 py-2 text-[#302535] placeholder-[#A396A3] outline-none resize-none font-sans font-medium text-xs sm:text-sm leading-relaxed transition-all focus:border-[#E85D8B] focus:ring-2 focus:ring-[#E85D8B]/15 shadow-2xs"
+                      className="w-full rounded-xl border border-[#E2C8D2] bg-white px-3.5 py-2 text-[#2E2234] placeholder-[#7B6D7D] outline-none resize-none font-sans font-medium text-xs sm:text-sm leading-relaxed transition-all focus:border-[#D4336A] focus:ring-2 focus:ring-[#E85D8B]/20 shadow-2xs"
                     />
                   </div>
 
@@ -583,7 +583,7 @@ export default function Contact() {
                     <button
                       type="submit"
                       disabled={loading}
-                      className="group relative w-full inline-flex items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#E85D8B] to-[#F29AB2] hover:from-[#D84C7A] hover:to-[#E85D8B] text-white px-6 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_4px_16px_rgba(232,93,139,0.3)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_8px_24px_rgba(232,93,139,0.45)] active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                      className="group relative w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#D4336A] hover:bg-[#B8285A] text-white px-6 py-2.5 text-xs sm:text-sm font-extrabold shadow-[0_6px_18px_rgba(212,51,106,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(212,51,106,0.42)] active:translate-y-0 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                     >
                       <Send
                         size={14}

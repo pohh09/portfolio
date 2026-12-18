@@ -213,43 +213,10 @@ export default function Services() {
                       ))}
                     </ul>
                   </div>
-
-                  {/* Live Website Examples */}
-                  {service.examples && service.examples.length > 0 && (
-                    <div className="pt-4 mt-4 border-t border-[#F0DCE3]/70">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#A396A3] block mb-2">
-                        Website Examples:
-                      </span>
-                      <div className="space-y-1.5">
-                        {service.examples.map((example) => (
-                          <a
-                            key={example.title}
-                            href={example.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center justify-between gap-2 rounded-xl border border-[#F0DCE3] bg-[#FFF8F6] px-3 py-1.5 text-xs transition-all hover:border-[#F29AB2] hover:bg-[#FFF0F4] group/ex"
-                          >
-                            <div className="min-w-0">
-                              <span className="font-bold text-[#302535] group-hover/ex:text-[#E85D8B] transition-colors truncate block">
-                                {example.title}
-                              </span>
-                            </div>
-                            <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-mono font-bold text-[#0A66C2]">
-                              Live Preview
-                              <ArrowUpRight
-                                size={11}
-                                className="transition-transform group-hover/ex:translate-x-0.5 group-hover/ex:-translate-y-0.5"
-                              />
-                            </span>
-                          </a>
-                        ))}
-                      </div>
-                    </div>
-                  )}
                 </div>
 
                 {/* Card CTA */}
-                <div className="pt-4 mt-4 border-t border-[#F0DCE3]/70">
+                <div className="pt-5 mt-5 border-t border-[#F0DCE3]/70">
                   <a
                     href="#contact"
                     onClick={() => handleInquire(service.title)}

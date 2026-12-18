@@ -5,12 +5,6 @@ import {
   LucideIcon,
 } from "lucide-react";
 
-export type ServiceExample = {
-  title: string;
-  liveUrl: string;
-  label?: string;
-};
-
 export type Service = {
   id: string;
   number: string;
@@ -18,7 +12,6 @@ export type Service = {
   category: string;
   description: string;
   deliverables: string[];
-  examples: ServiceExample[];
   icon: LucideIcon;
   badge: string;
   tagBg: string;
@@ -40,18 +33,6 @@ export const services: Service[] = [
       "Full-stack web applications & dashboards",
       "Authentication, REST APIs & database setup",
     ],
-    examples: [
-      {
-        title: "GetHired Career Platform",
-        liveUrl: "https://gethired-aicareerplatform.vercel.app/",
-        label: "Full-Stack App",
-      },
-      {
-        title: "Developer Portfolio",
-        liveUrl: "https://poojadaki-portfoliowebsite.vercel.app/",
-        label: "Portfolio Site",
-      },
-    ],
     icon: Globe,
     badge: "BUSINESS & FULL-STACK",
     tagBg: "bg-[#FFF5F7]",
@@ -71,18 +52,6 @@ export const services: Service[] = [
       "Product showcase websites",
       "Conversion-focused sections & fast load times",
     ],
-    examples: [
-      {
-        title: "Gym Fitness Website",
-        liveUrl: "https://gym-website-three-sable.vercel.app/",
-        label: "Product Site",
-      },
-      {
-        title: "Nyra AI Workspace",
-        liveUrl: "https://nyra-ai-chatbot.vercel.app/",
-        label: "AI Product",
-      },
-    ],
     icon: Rocket,
     badge: "STARTUPS & CONVERSIONS",
     tagBg: "bg-[#FFFDF4]",
@@ -101,18 +70,6 @@ export const services: Service[] = [
       "Modern UI redesigns & design systems",
       "Mobile-first responsive improvements",
       "Frontend speed & SEO optimization",
-    ],
-    examples: [
-      {
-        title: "React Design System",
-        liveUrl: "https://reactdesignsystem.vercel.app/",
-        label: "UI System",
-      },
-      {
-        title: "Portfolio UI Refresh",
-        liveUrl: "https://poojadaki-portfoliowebsite.vercel.app/",
-        label: "Next.js 15",
-      },
     ],
     icon: RefreshCw,
     badge: "REDESIGN & MODERNIZATION",
