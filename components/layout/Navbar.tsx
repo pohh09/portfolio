@@ -8,9 +8,9 @@ import { FaGithub, FaLinkedin } from "react-icons/fa";
 const navLinks = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Tech Stack", href: "#skills" },
-  { name: "Projects", href: "#projects" },
   { name: "Services", href: "#services" },
+  { name: "Projects", href: "#projects" },
+  { name: "Tech Stack", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -199,7 +199,7 @@ export default function Navbar() {
                   className="group relative rounded-full px-3 py-1 text-xs font-bold tracking-wide transition-colors duration-200"
                 >
                   <span
-                    className={`relative z-10 transition-colors duration-200 ${isActive ? "text-[#E85D8B] font-extrabold" : "text-[#756875] group-hover:text-[#E85D8B]"
+                    className={`relative z-10 transition-colors duration-200 ${isActive ? "text-[#BA2558] font-extrabold" : "text-[#756875] group-hover:text-[#BA2558]"
                       }`}
                   >
                     {item.name}
@@ -238,7 +238,7 @@ export default function Navbar() {
             <a
               href="#contact"
               onClick={() => setOpen(false)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[#FF527B] hover:bg-[#E84069] px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold text-white transition-all hover:-translate-y-0.5 shadow-[0_4px_14px_rgba(255,82,123,0.32)] active:translate-y-0"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#D4336A] hover:bg-[#B8285A] px-3 sm:px-4 py-1.5 text-[11px] sm:text-xs font-bold text-white transition-all hover:-translate-y-0.5 shadow-[0_4px_14px_rgba(212,51,106,0.32)] active:translate-y-0"
             >
               <span className="hidden xs:inline">Let&apos;s Connect</span>
               <span className="xs:hidden">Connect</span>

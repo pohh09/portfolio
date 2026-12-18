@@ -4,65 +4,101 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, ArrowRight, CheckCircle2, Sparkles, Code2 } from "lucide-react";
+import { ArrowUpRight, ExternalLink, ArrowRight } from "lucide-react";
 import { FaGithub, FaFigma, FaLinkedin } from "react-icons/fa";
-import { projects } from "@/data/projects";
+import { Project, ProjectCategory, projects } from "@/data/projects";
 import { gsap } from "@/lib/animations/gsapSetup";
 
-const projectStyles = [
-  {
+type ProjectStyle = {
+  wash: string;
+  glow: string;
+  tagBg: string;
+  tagText: string;
+  tagBorder: string;
+  badge: string;
+  role: string;
+  imageBg?: string;
+  imageClass?: string;
+};
+
+const defaultProjectStyle: ProjectStyle = {
+  wash: "from-[#FFF5F7]/70 via-[#FFFDFC] to-transparent",
+  glow: "rgba(232, 93, 139, 0.12)",
+  tagBg: "bg-[#FCE8E8]",
+  tagText: "text-[#E85D8B]",
+  tagBorder: "border-[#F8D2D9]",
+  badge: "WEB APPLICATION",
+  role: "Engineering",
+};
+
+const projectStylesById: Record<number, ProjectStyle> = {
+  1: {
     wash: "from-[#FFF5F7]/70 via-[#FFFDFC] to-transparent",
     glow: "rgba(232, 93, 139, 0.12)",
     tagBg: "bg-[#FCE8E8]",
     tagText: "text-[#E85D8B]",
     tagBorder: "border-[#F8D2D9]",
     badge: "FULL-STACK MERN + AI PLATFORM",
-    domain: "gethired-aicareerplatform.vercel.app",
     role: "Full-Stack + AI",
   },
-  {
+  2: {
     wash: "from-[#FDF2F8]/80 via-[#FFFDFC] to-transparent",
     glow: "rgba(217, 38, 136, 0.16)",
     tagBg: "bg-[#FCE7F3]",
     tagText: "text-[#BE185D]",
     tagBorder: "border-[#FBCFE8]",
-    badge: "AI POWERED WORKSPACE &bull; GEMINI AI",
-    domain: "nyra-ai-chatbot.vercel.app",
+    badge: "AI POWERED WORKSPACE • GEMINI AI",
     role: "Full-Stack + AI",
     imageBg: "bg-[#06040A]",
     imageClass: "object-contain",
   },
-  {
-    wash: "from-[#FAF7FE]/80 via-[#FFFDFC] to-transparent",
-    glow: "rgba(157, 128, 228, 0.12)",
-    tagBg: "bg-[#E8DDF7]",
-    tagText: "text-[#8B72D8]",
-    tagBorder: "border-[#D6C4F0]",
-    badge: "FRONTEND SYSTEM &bull; FIGMA TO CODE",
-    domain: "reactdesignsystem.vercel.app",
-    role: "Figma to Code",
-  },
-  {
+  3: {
     wash: "from-[#FFF5F7]/70 via-[#FFFDFC] to-transparent",
     glow: "rgba(232, 93, 139, 0.12)",
     tagBg: "bg-[#FCE8E8]",
     tagText: "text-[#E85D8B]",
     tagBorder: "border-[#F8D2D9]",
-    badge: "INTERACTIVE PORTFOLIO &bull; REACT 19",
-    domain: "poojadaki-portfoliowebsite.vercel.app",
+    badge: "INTERACTIVE PORTFOLIO • NEXT.JS 15",
     role: "Portfolio Engineering",
   },
-  {
+  4: {
     wash: "from-[#FFFDF4]/80 via-[#FFFDFC] to-transparent",
     glow: "rgba(250, 208, 116, 0.14)",
     tagBg: "bg-[#FDEEB8]",
     tagText: "text-[#B8860B]",
     tagBorder: "border-[#F8DC82]",
-    badge: "FITNESS WEB APPLICATION &bull; REACT",
-    domain: "gym-website-three-sable.vercel.app",
+    badge: "FITNESS WEB APPLICATION • REACT",
     role: "Frontend Web",
   },
-];
+};
+
+function getDomainLabel(url: string): string {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return url.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
+  }
+}
+
+const projectGroups: {
+  id: ProjectCategory;
+  heading: string;
+  subtitle: string;
+  badge: string;
+}[] = [
+    {
+      id: "client-website",
+      heading: "Client-Style Websites",
+      subtitle: "Responsive landing pages, portfolios, and conversion-ready web experiences.",
+      badge: "For Businesses & Clients",
+    },
+    {
+      id: "fullstack-app",
+      heading: "Full-Stack Apps",
+      subtitle: "End-to-end MERN & AI platforms engineered with authentication, APIs, and complex state.",
+      badge: "For Engineering Teams & Recruiters",
+    },
+  ];
 
 export default function FeaturedProjects() {
   const sectionRef = useRef<HTMLDivElement>(null);
@@ -230,220 +266,259 @@ export default function FeaturedProjects() {
           </p>
         </div>
 
-        <div className="space-y-8 sm:space-y-12 w-full mx-auto">
-          {projects.map((project, idx) => {
-
-            const isCardRight = idx % 2 === 0;
-            const isLast = idx === projects.length - 1;
-            const style = projectStyles[idx] || projectStyles[0];
+        <div className="space-y-12 sm:space-y-16 w-full mx-auto">
+          {projectGroups.map((group) => {
+            const groupProjects: Project[] = projects.filter(
+              (project) => project.category === group.id
+            );
+            if (groupProjects.length === 0) return null;
 
             return (
-              <div
-                key={project.id}
-                ref={(el) => { projectRowsRef.current[idx] = el; }}
-                className="relative"
-              >
-
-                <div className="relative py-1 sm:py-2">
-                  <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-12 items-center">
-
-                    <div
-                      className={`
-                        proj-info lg:col-span-6 xl:col-span-7 flex flex-col justify-center space-y-2.5 sm:space-y-3
-                        ${isCardRight ? "lg:order-1 lg:pr-3 xl:pr-6" : "lg:order-2 lg:pl-3 xl:pl-6"}
-                      `}
+              <div key={group.id} className="space-y-8 sm:space-y-10">
+                {/* Group Sub-heading */}
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-3 border-b border-[#F0DCE3]">
+                  <div>
+                    <span className="inline-block text-[10px] font-mono font-bold uppercase tracking-wider text-[#C82D62] mb-1">
+                      {group.badge}
+                    </span>
+                    <h3
+                      className="text-2xl sm:text-3xl font-bold tracking-tight text-[#302535] font-kalam leading-snug"
+                      style={{ fontFamily: "var(--font-kalam), 'Kalam', cursive, sans-serif" }}
                     >
-
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#EADDE3] shadow-2xs">
-                          <span className="text-[11px] font-mono font-bold text-[#E85D8B]">0{idx + 1}</span>
-                          <span className="text-[10px] font-mono text-[#A396A3]">/ 0{projects.length}</span>
-                        </div>
-
-                        <span
-                          className={`text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${style.tagBg} ${style.tagText} ${style.tagBorder} border`}
-                          dangerouslySetInnerHTML={{ __html: style.badge }}
-                        />
-
-                        {project.projectType && (
-                          <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-[#EADDE3] text-[#756875] shadow-2xs">
-                            {project.projectType}
-                          </span>
-                        )}
-                      </div>
-
-                      <h3
-                        className="text-xl sm:text-2xl font-bold tracking-tight text-[#302535] font-kalam leading-snug"
-                        style={{ fontFamily: "var(--font-kalam), 'Kalam', cursive, sans-serif" }}
-                      >
-                        {project.title}
-                      </h3>
-
-                      <p className="text-xs sm:text-[13px] text-[#756875] leading-relaxed font-normal">
-                        {project.description}
-                      </p>
-
-                      {project.problem && (
-                        <div className="pt-0.5">
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#A396A3] block mb-0.5">
-                            Problem Solved:
-                          </span>
-                          <p className="text-[11px] sm:text-xs text-[#5A4D5D] leading-relaxed font-normal">
-                            {project.problem}
-                          </p>
-                        </div>
-                      )}
-
-                      {project.features && project.features.length > 0 && (
-                        <div className="pt-0.5">
-                          <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#A396A3] block mb-1">
-                            Key Highlights:
-                          </span>
-                          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] sm:text-xs text-[#302535]">
-                            {project.features.slice(0, 4).map((feature, fIdx) => (
-                              <li key={fIdx} className="flex items-start gap-1.5 leading-snug">
-                                <span className="text-[#E85D8B] text-xs leading-tight font-bold mt-0.5">✦</span>
-                                <span className="text-[#6D5D70] font-medium">{feature}</span>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      )}
-
-                      <div className="pt-0.5">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#A396A3] block mb-1">
-                          Languages &amp; Tools:
-                        </span>
-                        <div className="flex flex-wrap gap-1">
-                          {project.technologies.map((tech) => (
-                            <span
-                              key={tech}
-                              className="rounded-full bg-white border border-[#EADDE3] px-2 py-0.5 text-[11px] font-bold text-[#302535] shadow-2xs hover:border-[#F29AB2] hover:bg-[#FFF8F6] transition-all duration-200 cursor-default"
-                            >
-                              {tech}
-                            </span>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="flex flex-wrap items-center gap-2 pt-2">
-
-                        {project.live && project.live !== "#" && (
-                          <a
-                            href={project.live}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`View Live Demo of ${project.title}`}
-                            className="inline-flex items-center gap-1 rounded-full bg-[#EBF5FF] text-[#0A66C2] border border-[#D0E7FF] px-3.5 py-1 text-xs font-bold shadow-2xs transition-all duration-200 hover:bg-[#0A66C2] hover:text-white hover:-translate-y-0.5 active:translate-y-0 group"
-                          >
-                            <span>Live Demo</span>
-                            <ArrowUpRight size={11} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          </a>
-                        )}
-
-                        {project.github && project.github !== "#" && (
-                          <a
-                            href={project.github}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`View GitHub Repository for ${project.title}`}
-                            className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F1F5] text-[#4A3E52] border border-[#E2DCE6] px-3.5 py-1 text-xs font-bold shadow-2xs transition-all duration-200 hover:bg-[#302535] hover:text-white hover:-translate-y-0.5 active:translate-y-0 group"
-                          >
-                            <FaGithub size={11} />
-                            <span>GitHub</span>
-                            <ArrowUpRight size={10} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 opacity-70 group-hover:opacity-100" />
-                          </a>
-                        )}
-
-                        {project.figma && (
-                          <a
-                            href={project.figma}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`View Figma File for ${project.title}`}
-                            className="inline-flex items-center gap-1 rounded-full bg-[#FFE8EE] text-[#E85D8B] border border-[#FFD0DC] px-3.5 py-1 text-xs font-bold shadow-2xs transition-all duration-200 hover:bg-[#E85D8B] hover:text-white hover:-translate-y-0.5 active:translate-y-0 group"
-                          >
-                            <FaFigma size={10} />
-                            <span>Figma Blueprint</span>
-                            <ExternalLink size={9} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                          </a>
-                        )}
-
-                        {project.caseStudy && (
-                          <Link
-                            href={`/projects/${project.slug || "gethired"}`}
-                            className="inline-flex items-center gap-1 rounded-full bg-[#FFF5F7] text-[#E85D8B] border border-[#F8D2D9] px-3.5 py-1 text-xs font-bold shadow-2xs transition-all duration-200 hover:bg-[#E85D8B] hover:text-white hover:-translate-y-0.5 active:translate-y-0 group"
-                          >
-                            <span>Read Full Case Study</span>
-                            <ArrowRight size={11} className="transition-transform group-hover:translate-x-0.5" />
-                          </Link>
-                        )}
-
-                      </div>
-
-                    </div>
-
-                    <div
-                      className={`
-                        proj-frame lg:col-span-6 xl:col-span-5 flex items-center w-full
-                        ${isCardRight ? "lg:order-2 justify-center lg:justify-end" : "lg:order-1 justify-center lg:justify-start"}
-                      `}
-                    >
-                      <div
-                        className="group/preview relative w-full max-w-[420px] sm:max-w-[450px] overflow-hidden rounded-[20px] sm:rounded-[22px] border-2 border-[#F0DCE3] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
-                        style={{
-                          boxShadow: `0 8px 24px -8px ${style.glow}`,
-                        }}
-                      >
-
-                        <div className="relative z-10 flex items-center justify-between px-3 py-1 bg-[#FFF8F6] border-b border-[#F0DCE3] text-xs font-mono text-[#756875]">
-                          <div className="flex items-center gap-1.5">
-                            <span className="h-2 w-2 rounded-full bg-[#E85D8B]" />
-                            <span className="h-2 w-2 rounded-full bg-[#FAD074]" />
-                            <span className="h-2 w-2 rounded-full bg-[#82D9A7]" />
-                          </div>
-
-                          <div className="rounded-full bg-white px-2.5 py-0.5 text-[9px] text-[#302535] font-bold truncate max-w-[160px] border border-[#F0DCE3] shadow-2xs font-mono">
-                            {style.domain}
-                          </div>
-
-                          <span className="text-[9px] font-mono font-bold text-[#E85D8B] hidden sm:inline">
-                            {style.role}
-                          </span>
-                        </div>
-
-                        <div className={`proj-image relative aspect-[16/10] w-full overflow-hidden ${style.imageBg || "bg-slate-50"}`}>
-                          <Image
-                            src={project.image}
-                            alt={project.title}
-                            fill
-                            sizes="(max-width: 1024px) 100vw, 450px"
-                            className={`${style.imageClass || "object-cover object-top"} transition-transform duration-500 ease-out group-hover/preview:scale-103 will-change-transform`}
-                            priority={idx === 0}
-                            loading={idx === 0 ? "eager" : "lazy"}
-                          />
-
-                          {project.live && project.live !== "#" && (
-                            <a
-                              href={project.live}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 inline-flex items-center gap-1 rounded-full bg-white/95 text-[#302535] border border-[#F0DCE3] px-3 py-0.5 text-[10px] font-bold opacity-0 group-hover/preview:opacity-100 transition-all duration-200 translate-y-1 group-hover/preview:translate-y-0 backdrop-blur-md shadow-md hover:bg-[#EBF5FF] hover:text-[#0A66C2]"
-                            >
-                              <span>Live Preview</span>
-                              <ArrowUpRight size={10} className="text-[#0A66C2]" />
-                            </a>
-                          )}
-                        </div>
-                      </div>
-                    </div>
-
+                      {group.heading}
+                    </h3>
                   </div>
+                  <p className="text-xs sm:text-sm text-[#756875] max-w-md">
+                    {group.subtitle}
+                  </p>
                 </div>
 
-                {!isLast && (
-                  <div className="my-5 sm:my-8 w-full h-[1px] bg-gradient-to-r from-transparent via-[#F0DCE3] to-transparent" />
-                )}
+                <div className="space-y-8 sm:space-y-12 w-full mx-auto">
+                  {groupProjects.map((project, idx) => {
+                    const globalIdx = projects.findIndex((p) => p.id === project.id);
+                    const isCardRight = idx % 2 === 0;
+                    const isLast = idx === groupProjects.length - 1;
+                    const style = projectStylesById[project.id] || defaultProjectStyle;
+                    const liveDomain = getDomainLabel(project.live);
+
+                    return (
+                      <div
+                        key={project.id}
+                        ref={(el) => {
+                          if (globalIdx >= 0) {
+                            projectRowsRef.current[globalIdx] = el;
+                          }
+                        }}
+                        className="relative"
+                      >
+                        <div className="relative py-1 sm:py-2">
+                          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 xl:gap-12 items-center">
+                            <div
+                              className={`
+                                proj-info lg:col-span-6 xl:col-span-7 flex flex-col justify-center space-y-2.5 sm:space-y-3
+                                ${isCardRight ? "lg:order-1 lg:pr-3 xl:pr-6" : "lg:order-2 lg:pl-3 xl:pl-6"}
+                              `}
+                            >
+                              <div className="flex items-center gap-2 flex-wrap">
+                                <div className="flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#FFFFFF] border border-[#EADDE3] shadow-2xs">
+                                  <span className="text-[11px] font-mono font-bold text-[#E85D8B]">0{idx + 1}</span>
+                                  <span className="text-[10px] font-mono text-[#A396A3]">/ 0{groupProjects.length}</span>
+                                </div>
+
+                                <span
+                                  className={`text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full ${style.tagBg} ${style.tagText} ${style.tagBorder} border`}
+                                >
+                                  {style.badge}
+                                </span>
+
+                                {project.projectType && (
+                                  <span className="text-[9px] sm:text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-white border border-[#EADDE3] text-[#756875] shadow-2xs">
+                                    {project.projectType}
+                                  </span>
+                                )}
+                              </div>
+
+                              <h4
+                                className="text-xl sm:text-2xl font-bold tracking-tight text-[#302535] font-kalam leading-snug"
+                                style={{ fontFamily: "var(--font-kalam), 'Kalam', cursive, sans-serif" }}
+                              >
+                                {project.title}
+                              </h4>
+
+                              <p className="text-xs sm:text-[13px] text-[#756875] leading-relaxed font-normal">
+                                {project.description}
+                              </p>
+
+                              {project.problem && (
+                                <div className="pt-0.5">
+                                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#A396A3] block mb-0.5">
+                                    Problem Solved:
+                                  </span>
+                                  <p className="text-[11px] sm:text-xs text-[#5A4D5D] leading-relaxed font-normal">
+                                    {project.problem}
+                                  </p>
+                                </div>
+                              )}
+
+                              {project.features && project.features.length > 0 && (
+                                <div className="pt-0.5">
+                                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#A396A3] block mb-1">
+                                    Key Highlights:
+                                  </span>
+                                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-1 text-[11px] sm:text-xs text-[#302535]">
+                                    {project.features.slice(0, 4).map((feature, fIdx) => (
+                                      <li key={fIdx} className="flex items-start gap-1.5 leading-snug">
+                                        <span className="text-[#E85D8B] text-xs leading-tight font-bold mt-0.5">✦</span>
+                                        <span className="text-[#6D5D70] font-medium">{feature}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              )}
+
+                              {project.result && (
+                                <div className="pt-0.5">
+                                  <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#E85D8B] block mb-0.5">
+                                    Result:
+                                  </span>
+                                  <p className="text-[11px] sm:text-xs text-[#302535] leading-relaxed font-semibold">
+                                    {project.result}
+                                  </p>
+                                </div>
+                              )}
+
+                              <div className="pt-0.5">
+                                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#A396A3] block mb-1">
+                                  Languages &amp; Tools:
+                                </span>
+                                <div className="flex flex-wrap gap-1">
+                                  {project.technologies.map((tech) => (
+                                    <span
+                                      key={tech}
+                                      className="rounded-full bg-white border border-[#EADDE3] px-2 py-0.5 text-[11px] font-bold text-[#302535] shadow-2xs hover:border-[#F29AB2] hover:bg-[#FFF8F6] transition-all duration-200 cursor-default"
+                                    >
+                                      {tech}
+                                    </span>
+                                  ))}
+                                </div>
+                              </div>
+
+                              <div className="flex flex-wrap items-center gap-2 pt-2">
+                                {project.live && project.live !== "#" && (
+                                  <a
+                                    href={project.live}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`View Live Demo of ${project.title}`}
+                                    className="inline-flex items-center gap-1 rounded-full bg-[#EBF5FF] text-[#0A66C2] border border-[#D0E7FF] px-3.5 py-1 text-xs font-bold shadow-2xs transition-all duration-200 hover:bg-[#0A66C2] hover:text-white hover:-translate-y-0.5 active:translate-y-0 group"
+                                  >
+                                    <span>Live Demo</span>
+                                    <ArrowUpRight size={11} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                                  </a>
+                                )}
+
+                                {project.github && project.github !== "#" && (
+                                  <a
+                                    href={project.github}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`View GitHub Repository for ${project.title}`}
+                                    className="inline-flex items-center gap-1.5 rounded-full bg-[#F3F1F5] text-[#4A3E52] border border-[#E2DCE6] px-3.5 py-1 text-xs font-bold shadow-2xs transition-all duration-200 hover:bg-[#302535] hover:text-white hover:-translate-y-0.5 active:translate-y-0 group"
+                                  >
+                                    <FaGithub size={11} />
+                                    <span>GitHub</span>
+                                    <ArrowUpRight size={10} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 opacity-70 group-hover:opacity-100" />
+                                  </a>
+                                )}
+
+                                {project.figma && (
+                                  <a
+                                    href={project.figma}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={`View Figma File for ${project.title}`}
+                                    className="inline-flex items-center gap-1 rounded-full bg-[#FFE8EE] text-[#E85D8B] border border-[#FFD0DC] px-3.5 py-1 text-xs font-bold shadow-2xs transition-all duration-200 hover:bg-[#E85D8B] hover:text-white hover:-translate-y-0.5 active:translate-y-0 group"
+                                  >
+                                    <FaFigma size={10} />
+                                    <span>Figma Blueprint</span>
+                                    <ExternalLink size={9} className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                                  </a>
+                                )}
+
+                                {project.caseStudy && (
+                                  <Link
+                                    href={`/projects/${project.slug || "gethired"}`}
+                                    className="inline-flex items-center gap-1 rounded-full bg-[#FFF5F7] text-[#E85D8B] border border-[#F8D2D9] px-3.5 py-1 text-xs font-bold shadow-2xs transition-all duration-200 hover:bg-[#E85D8B] hover:text-white hover:-translate-y-0.5 active:translate-y-0 group"
+                                  >
+                                    <span>Read Full Case Study</span>
+                                    <ArrowRight size={11} className="transition-transform group-hover:translate-x-0.5" />
+                                  </Link>
+                                )}
+                              </div>
+                            </div>
+
+                            <div
+                              className={`
+                                proj-frame lg:col-span-6 xl:col-span-5 flex items-center w-full
+                                ${isCardRight ? "lg:order-2 justify-center lg:justify-end" : "lg:order-1 justify-center lg:justify-start"}
+                              `}
+                            >
+                              <div
+                                className="group/preview relative w-full max-w-[420px] sm:max-w-[450px] overflow-hidden rounded-[20px] sm:rounded-[22px] border-2 border-[#F0DCE3] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-md"
+                                style={{
+                                  boxShadow: `0 8px 24px -8px ${style.glow}`,
+                                }}
+                              >
+                                <div className="relative z-10 flex items-center justify-between px-3 py-1 bg-[#FFF8F6] border-b border-[#F0DCE3] text-xs font-mono text-[#756875]">
+                                  <div className="flex items-center gap-1.5">
+                                    <span className="h-2 w-2 rounded-full bg-[#E85D8B]" />
+                                    <span className="h-2 w-2 rounded-full bg-[#FAD074]" />
+                                    <span className="h-2 w-2 rounded-full bg-[#82D9A7]" />
+                                  </div>
+
+                                  <div className="rounded-full bg-white px-2.5 py-0.5 text-[9px] text-[#302535] font-bold truncate max-w-[200px] sm:max-w-[220px] border border-[#F0DCE3] shadow-2xs font-mono">
+                                    {liveDomain}
+                                  </div>
+
+                                  <span className="text-[9px] font-mono font-bold text-[#E85D8B] hidden sm:inline">
+                                    {style.role}
+                                  </span>
+                                </div>
+
+                                <div className={`proj-image relative aspect-[16/10] w-full overflow-hidden ${style.imageBg || "bg-slate-50"}`}>
+                                  <Image
+                                    src={project.image}
+                                    alt={project.title}
+                                    fill
+                                    sizes="(max-width: 1024px) 100vw, 450px"
+                                    className={`${style.imageClass || "object-cover object-top"} transition-transform duration-500 ease-out group-hover/preview:scale-103 will-change-transform`}
+                                    loading="lazy"
+                                  />
+
+                                  {project.live && project.live !== "#" && (
+                                    <a
+                                      href={project.live}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="absolute bottom-2.5 right-2.5 sm:bottom-3 sm:right-3 inline-flex items-center gap-1 rounded-full bg-white/95 text-[#302535] border border-[#F0DCE3] px-3 py-0.5 text-[10px] font-bold opacity-0 group-hover/preview:opacity-100 transition-all duration-200 translate-y-1 group-hover/preview:translate-y-0 backdrop-blur-md shadow-md hover:bg-[#EBF5FF] hover:text-[#0A66C2]"
+                                    >
+                                      <span>Live Preview</span>
+                                      <ArrowUpRight size={10} className="text-[#0A66C2]" />
+                                    </a>
+                                  )}
+                                </div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+
+                        {!isLast && (
+                          <div className="my-5 sm:my-8 w-full h-[1px] bg-gradient-to-r from-transparent via-[#F0DCE3] to-transparent" />
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             );
           })}

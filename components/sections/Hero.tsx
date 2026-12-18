@@ -3,10 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
-import { ArrowRight, Download, Send } from "lucide-react";
+import { ArrowRight, Download } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { HiOutlineMail } from "react-icons/hi";
 import { gsap } from "@/lib/animations/gsapSetup";
+import { SITE_EMAIL } from "@/lib/constants";
 
 const rotatingTitles = [
   "Full Stack Developer",
@@ -41,13 +42,13 @@ export default function Hero() {
       if (prefersReducedMotion) return;
 
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-      tl.fromTo(badgeRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 })
-        .fromTo(headingRef.current, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.6 }, "-=0.2")
-        .fromTo(rotatorRef.current, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, "-=0.25")
-        .fromTo(descRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5 }, "-=0.2")
-        .fromTo(ctaRef.current, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.45 }, "-=0.25")
-        .fromTo(socialRef.current, { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4 }, "-=0.2")
-        .fromTo(photoRef.current, { opacity: 0, scale: 0.94, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.7 }, "-=0.5");
+      tl.fromTo(badgeRef.current, { y: 10 }, { y: 0, duration: 0.45 }, 0)
+        .fromTo(headingRef.current, { y: 14 }, { y: 0, duration: 0.5 }, 0)
+        .fromTo(rotatorRef.current, { y: 10 }, { y: 0, duration: 0.4 }, 0.05)
+        .fromTo(descRef.current, { y: 12 }, { y: 0, duration: 0.45 }, 0.08)
+        .fromTo(ctaRef.current, { y: 10 }, { y: 0, duration: 0.4 }, 0.1)
+        .fromTo(socialRef.current, { y: 8 }, { y: 0, duration: 0.35 }, 0.12)
+        .fromTo(photoRef.current, { scale: 0.96, y: 14 }, { scale: 1, y: 0, duration: 0.6 }, 0);
 
       const sparkles = containerRef.current?.querySelectorAll(".hero-sparkle");
       if (sparkles && sparkles.length > 0) {
@@ -88,7 +89,7 @@ export default function Hero() {
             {/* ──────────── LEFT COLUMN — CONTENT ──────────── */}
             <div className="lg:col-span-6 xl:col-span-5 flex flex-col justify-center text-left">
               {/* Small introduction */}
-              <div ref={badgeRef} className="opacity-0 mb-3 sm:mb-4 flex items-center gap-2">
+              <div ref={badgeRef} className="mb-3 sm:mb-4 flex items-center gap-2">
                 <span className="font-kalam text-xl sm:text-2xl text-[#542B43] font-bold tracking-wide">
                   Hi, I&apos;m Pooja Daki.
                 </span>
@@ -97,14 +98,14 @@ export default function Hero() {
               {/* Main Heading */}
               <h1
                 ref={headingRef}
-                className="opacity-0 font-kalam font-bold text-[#542B43] text-4xl sm:text-5xl lg:text-6xl xl:text-[3.9rem] leading-[1.15] tracking-tight mb-3 sm:mb-4"
+                className="font-kalam font-bold text-[#542B43] text-4xl sm:text-5xl lg:text-6xl xl:text-[3.9rem] leading-[1.15] tracking-tight mb-3 sm:mb-4"
               >
                 Building modern{" "}
                 <span className="text-[#E94F83]">digital experiences.</span>
               </h1>
 
               {/* Dynamic Rotating Roles Pill */}
-              <div ref={rotatorRef} className="opacity-0 mb-6 sm:mb-7 flex items-center gap-2">
+              <div ref={rotatorRef} className="mb-6 sm:mb-7 flex items-center gap-2">
                 <div className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/90 border border-[#F8D2D9] shadow-2xs backdrop-blur-sm">
                   <span className="h-2 w-2 rounded-full bg-[#E94F83] animate-ping shrink-0" />
                   <div className="h-6 min-w-[170px] sm:min-w-[210px] flex items-center overflow-hidden">
@@ -127,37 +128,35 @@ export default function Hero() {
               {/* Description */}
               <p
                 ref={descRef}
-                className="opacity-0 mb-8 sm:mb-9 max-w-[620px] text-base sm:text-lg lg:text-xl leading-relaxed text-[#49343A] font-[600]"
+                className="mb-8 sm:mb-9 max-w-[620px] text-base sm:text-lg lg:text-xl leading-relaxed text-[#49343A] font-[600]"
                 style={{ fontFamily: "var(--font-nunito), Nunito, sans-serif" }}
               >
                 I build responsive websites, modern user interfaces and full-stack web applications using React, Next.js and TypeScript. I enjoy turning ideas into functional digital products.
               </p>
 
-              {/* CTA Buttons (3 buttons as requested) */}
-              <div ref={ctaRef} className="opacity-0 flex flex-wrap items-center gap-3 sm:gap-3.5 mb-7 sm:mb-8">
-                {/* 1. View Projects */}
+              {/* CTA Buttons */}
+              <div ref={ctaRef} className="flex flex-wrap items-center gap-3 sm:gap-3.5 mb-7 sm:mb-8">
+                {/* 1. Hire Me for a Project (scrolls to contact with Freelance Project preselected) */}
                 <a
-                  href="#projects"
-                  className="group inline-flex items-center gap-2 rounded-full bg-[#E94F83] hover:bg-[#D43A6E] px-5 sm:px-6 py-2.5 sm:py-2.5 text-sm sm:text-base font-bold text-white shadow-[0_6px_20px_rgba(233,79,131,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(233,79,131,0.42)] active:translate-y-0"
+                  href="#contact"
+                  onClick={() => {
+                    window.dispatchEvent(
+                      new CustomEvent("select-inquiry-type", {
+                        detail: { type: "freelance" },
+                      })
+                    );
+                  }}
+                  className="group inline-flex items-center gap-2 rounded-full bg-[#D4336A] hover:bg-[#B8285A] px-5 sm:px-6 py-2.5 sm:py-2.5 text-sm sm:text-base font-bold text-white shadow-[0_6px_20px_rgba(212,51,106,0.32)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_24px_rgba(212,51,106,0.42)] active:translate-y-0"
                 >
-                  View Projects
+                  Hire Me for a Project
                   <ArrowRight size={16} className="transition-transform group-hover:translate-x-1" />
                 </a>
 
-                {/* 2. Hire Me */}
-                <a
-                  href="#contact"
-                  className="group inline-flex items-center gap-2 rounded-full border-2 border-[#542B43] bg-[#542B43] hover:bg-[#3D1E30] hover:border-[#3D1E30] px-5 sm:px-6 py-2.5 sm:py-2.5 text-sm sm:text-base font-bold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_6px_16px_rgba(84,43,67,0.22)] active:translate-y-0"
-                >
-                  Hire Me
-                  <Send size={14} className="transition-transform group-hover:translate-x-0.5" />
-                </a>
-
-                {/* 3. Download Resume */}
+                {/* 2. Download Resume */}
                 <a
                   href="/resume.pdf"
                   download
-                  className="group inline-flex items-center gap-2 rounded-full border-2 border-[#E94F83] bg-white px-5 sm:px-6 py-2.5 sm:py-2.5 text-sm sm:text-base font-bold text-[#E94F83] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF0F4] hover:shadow-[0_6px_16px_rgba(233,79,131,0.15)] active:translate-y-0"
+                  className="group inline-flex items-center gap-2 rounded-full border-2 border-[#D4336A] bg-white px-5 sm:px-6 py-2.5 sm:py-2.5 text-sm sm:text-base font-bold text-[#D4336A] shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#FFF0F4] hover:shadow-[0_6px_16px_rgba(212,51,106,0.15)] active:translate-y-0"
                 >
                   Download Resume
                   <Download size={15} className="transition-transform group-hover:translate-y-0.5" />
@@ -165,14 +164,14 @@ export default function Hero() {
               </div>
 
               {/* Social Links (GitHub, LinkedIn, Email) */}
-              <div ref={socialRef} className="opacity-0 flex items-center gap-3">
+              <div ref={socialRef} className="flex items-center gap-3">
                 <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-[#A38898] mr-1">
                   Connect:
                 </span>
                 {[
                   { href: "https://github.com/pohh09", icon: FaGithub, label: "GitHub" },
                   { href: "https://www.linkedin.com/in/pooja-daki/", icon: FaLinkedin, label: "LinkedIn" },
-                  { href: "mailto:poojadaki12@gmail.com", icon: HiOutlineMail, label: "Email" },
+                  { href: `mailto:${SITE_EMAIL}`, icon: HiOutlineMail, label: "Email" },
                 ].map(({ href, icon: Icon, label }) => (
                   <a
                     key={label}
@@ -194,7 +193,7 @@ export default function Hero() {
             {/* ──────────── RIGHT COLUMN — DEVELOPER ILLUSTRATION ──────────── */}
             <div
               ref={photoRef}
-              className="lg:col-span-6 xl:col-span-7 flex justify-center lg:justify-end items-center opacity-0 mt-6 lg:mt-0"
+              className="lg:col-span-6 xl:col-span-7 flex justify-center lg:justify-end items-center mt-6 lg:mt-0"
             >
               <div className="relative w-full max-w-[620px] sm:max-w-[680px] lg:max-w-[720px] xl:max-w-[820px] 2xl:max-w-[880px] flex items-center justify-center lg:justify-end">
                 {/* Subtle soft ambient glow behind the character */}
@@ -205,8 +204,9 @@ export default function Hero() {
                     src="/hero-anime.png"
                     alt="Pooja Daki - Full Stack Developer Workspace Illustration"
                     fill
-                    sizes="(max-width: 640px) 100vw, (max-width: 1024px) 720px, 880px"
+                    sizes="(max-width: 480px) 360px, (max-width: 768px) 600px, (max-width: 1024px) 680px, 820px"
                     priority
+                    fetchPriority="high"
                     className="object-contain drop-shadow-[0_16px_32px_rgba(233,79,131,0.2)]"
                   />
                 </div>

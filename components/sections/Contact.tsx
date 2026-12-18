@@ -13,9 +13,11 @@ import {
   MessageSquare,
   Briefcase,
   Building,
+  Calendar,
 } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 import { gsap } from "@/lib/animations/gsapSetup";
+import { CALENDLY_URL, SITE_EMAIL } from "@/lib/constants";
 
 const freelanceProjectTypes = [
   "Website Development",
@@ -43,7 +45,7 @@ export default function Contact() {
   const leftColRef = useRef<HTMLDivElement>(null);
   const formCardRef = useRef<HTMLDivElement>(null);
 
-  const emailAddress = "poojadaki09@gmail.com";
+  const emailAddress = SITE_EMAIL;
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -93,7 +95,7 @@ export default function Contact() {
     return () => ctx.revert();
   }, []);
 
-  // Listen to custom event from Services section
+  // Listen to custom events from Hero / Services sections
   useEffect(() => {
     const handleServiceSelect = (e: Event) => {
       const customEvent = e as CustomEvent<{ service: string }>;
@@ -111,8 +113,20 @@ export default function Contact() {
         );
       }
     };
+
+    const handleInquiryTypeSelect = (e: Event) => {
+      const customEvent = e as CustomEvent<{ type: "freelance" | "recruitment" }>;
+      if (customEvent.detail?.type) {
+        setInquiryType(customEvent.detail.type);
+      }
+    };
+
     window.addEventListener("select-service-inquiry", handleServiceSelect);
-    return () => window.removeEventListener("select-service-inquiry", handleServiceSelect);
+    window.addEventListener("select-inquiry-type", handleInquiryTypeSelect);
+    return () => {
+      window.removeEventListener("select-service-inquiry", handleServiceSelect);
+      window.removeEventListener("select-inquiry-type", handleInquiryTypeSelect);
+    };
   }, []);
 
   const handleCopyEmail = async () => {
@@ -324,6 +338,19 @@ export default function Contact() {
                   <span>Typically replies within 24 hours ✨</span>
                 </div>
                 <span className="text-[#E85D8B] font-bold font-kalam">let&apos;s talk ✨</span>
+              </div>
+
+              <div className="mt-4 pt-3 border-t border-[#F0DCE3]/70">
+                <a
+                  href={CALENDLY_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full inline-flex items-center justify-center gap-2 rounded-full bg-[#302535] hover:bg-[#E85D8B] text-white px-4 py-2.5 text-xs font-bold shadow-2xs transition-all duration-200 hover:-translate-y-0.5 active:scale-95"
+                >
+                  <Calendar size={13} />
+                  <span>Book a Free 15-min Call</span>
+                  <ArrowUpRight size={13} />
+                </a>
               </div>
             </div>
           </div>

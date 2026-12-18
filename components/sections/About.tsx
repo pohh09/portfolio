@@ -123,7 +123,7 @@ export default function About() {
           {/* LEFT: Profile Picture with Organic Wavy Pink Background (Same as shared image) */}
           <div ref={photoRef} className="lg:col-span-5 flex justify-center items-center">
             <div className="relative w-[320px] h-[360px] xs:w-[350px] xs:h-[395px] sm:w-[380px] sm:h-[430px] lg:w-[410px] lg:h-[460px] flex items-center justify-center select-none">
-              
+
               {/* Organic Wavy Pink Background Shape */}
               <div className="absolute inset-0 w-full h-full flex items-center justify-center pointer-events-none -z-0">
                 <div className="relative w-full h-full transition-transform duration-700 hover:scale-[1.02]">
@@ -133,7 +133,7 @@ export default function About() {
                     fill
                     sizes="(max-width: 640px) 350px, 410px"
                     className="object-contain filter drop-shadow-[0_14px_32px_rgba(232,93,139,0.22)]"
-                    priority
+                    loading="lazy"
                   />
                 </div>
               </div>
@@ -146,7 +146,7 @@ export default function About() {
                   fill
                   sizes="(max-width: 640px) 210px, 240px"
                   className="object-cover object-center transition-transform duration-500 group-hover:scale-105"
-                  priority
+                  loading="lazy"
                 />
               </div>
 

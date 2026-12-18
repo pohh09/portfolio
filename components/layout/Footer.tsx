@@ -4,12 +4,15 @@ import { motion } from "framer-motion";
 import { ArrowUp, Mail, Sparkles, Code2, ArrowUpRight, Globe } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa";
 
+import { SITE_EMAIL } from "@/lib/constants";
+
 const navigation = [
   { name: "Home", href: "#home" },
   { name: "About", href: "#about" },
-  { name: "Tech Stack", href: "#skills" },
-  { name: "Projects", href: "#projects" },
   { name: "Services", href: "#services" },
+  { name: "Projects", href: "#projects" },
+  { name: "How I Work", href: "#how-i-work" },
+  { name: "Tech Stack", href: "#skills" },
   { name: "Contact", href: "#contact" },
 ];
 
@@ -134,7 +137,7 @@ export default function Footer() {
                   hoverColor="hover:border-[#0A66C2] hover:bg-[#0A66C2] hover:text-white hover:shadow-[0_8px_20px_rgba(10,102,194,0.25)]"
                 />
                 <SocialCard
-                  href="mailto:poojadaki09@gmail.com"
+                  href={`mailto:${SITE_EMAIL}`}
                   icon={<Mail size={18} />}
                   name="Email"
                   label="Send an Email"
@@ -183,7 +186,7 @@ function SocialCard({
   hoverColor: string;
 }) {
   return (
-    <div className="relative group/btn flex flex-col items-center">
+    <div role="listitem" className="relative group/btn flex flex-col items-center">
 
       <span
         aria-hidden="true"

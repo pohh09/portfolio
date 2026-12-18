@@ -2,74 +2,47 @@
 
 import { useEffect, useRef } from "react";
 import {
-  MessageSquareText,
-  Compass,
-  FileCheck2,
+  PhoneCall,
   Code2,
   Rocket,
-  ArrowRight,
+  Calendar,
+  ArrowUpRight,
   Sparkles,
 } from "lucide-react";
 import { motion } from "framer-motion";
 import { gsap } from "@/lib/animations/gsapSetup";
+import { CALENDLY_URL } from "@/lib/constants";
 
 const steps = [
   {
     number: "01",
-    title: "Requirement Discussion",
-    subtitle: "Discovery & Goals",
+    title: "Call",
+    subtitle: "Discovery & Scope",
     description:
-      "Understand the client's requirements, target audience, business goals, and project expectations through an initial discussion.",
-    icon: MessageSquareText,
-    accent: "#E85D8B",
+      "We hop on a quick 15-minute call to align on your goals, audience, required features, and timeline.",
+    icon: PhoneCall,
     bg: "bg-[#FFF5F7]",
     border: "border-[#F8D2D9]",
     badgeText: "text-[#E85D8B]",
   },
   {
     number: "02",
-    title: "Planning",
-    subtitle: "Scope & Design",
+    title: "Build",
+    subtitle: "Design & Code",
     description:
-      "Discuss scope, features, responsive layouts, technical architecture, and Figma or visual design references.",
-    icon: Compass,
-    accent: "#FAD074",
-    bg: "bg-[#FFFDF4]",
-    border: "border-[#F8DC82]",
-    badgeText: "text-[#B8860B]",
-  },
-  {
-    number: "03",
-    title: "Proposal",
-    subtitle: "Scope & Timeline",
-    description:
-      "Share project scope, milestone breakdown, quotation, and delivery timeline before writing code for complete alignment.",
-    icon: FileCheck2,
-    accent: "#9D80E4",
+      "I design and engineer your responsive website or app with clean code and share regular preview updates.",
+    icon: Code2,
     bg: "bg-[#FAF7FE]",
     border: "border-[#D6C4F0]",
     badgeText: "text-[#8B72D8]",
   },
   {
-    number: "04",
-    title: "Development",
-    subtitle: "Build & Test",
+    number: "03",
+    title: "Launch",
+    subtitle: "Test & Deploy",
     description:
-      "Build and test the website/application with clean code, modern stacks, responsive UI, and iterative review checkpoints.",
-    icon: Code2,
-    accent: "#0A66C2",
-    bg: "bg-[#F4FCFD]",
-    border: "border-[#D0E7FF]",
-    badgeText: "text-[#0A66C2]",
-  },
-  {
-    number: "05",
-    title: "Delivery",
-    subtitle: "Deploy & Handover",
-    description:
-      "Deploy to production, perform cross-browser and performance checks, and hand over the completed project with full guidance.",
+      "After mobile, speed, and SEO checks, we launch smoothly to production with a full walkthrough and handover.",
     icon: Rocket,
-    accent: "#2FB86A",
     bg: "bg-[#F4FDF8]",
     border: "border-[#C3F0D6]",
     badgeText: "text-[#1E824C]",
@@ -202,8 +175,8 @@ export default function HowIWork() {
           </p>
         </div>
 
-        {/* 5-Step Process Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-5">
+        {/* 3-Step Process Cards */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:gap-7">
           {steps.map((step, idx) => {
             const Icon = step.icon;
             return (
@@ -267,20 +240,23 @@ export default function HowIWork() {
                 className="text-sm sm:text-base font-bold text-[#302535] font-kalam leading-tight"
                 style={{ fontFamily: "var(--font-kalam), 'Kalam', cursive, sans-serif" }}
               >
-                Have a project or timeline in mind?
+                Ready to discuss your website or app?
               </p>
               <span className="text-[11px] font-mono text-[#756875]">
-                Let&apos;s discuss scope, goals, and quotation tailored to your needs.
+                Book a quick 15-minute intro call to align on goals and timeline.
               </span>
             </div>
           </div>
 
           <a
-            href="#contact"
-            className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#302535] hover:bg-[#E85D8B] text-white px-5 py-2 text-xs font-bold shadow-2xs transition-all hover:scale-105 active:scale-95"
+            href={CALENDLY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="shrink-0 inline-flex items-center gap-2 rounded-full bg-[#302535] hover:bg-[#E85D8B] text-white px-5 py-2.5 text-xs font-bold shadow-2xs transition-all hover:scale-105 active:scale-95"
           >
-            <span>Start a Project Discussion</span>
-            <ArrowRight size={13} />
+            <Calendar size={13} />
+            <span>Book a Free 15-min Call</span>
+            <ArrowUpRight size={13} />
           </a>
         </div>
       </div>

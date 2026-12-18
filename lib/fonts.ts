@@ -1,48 +1,58 @@
-export const pixel = {
-  variable: "--font-pixel",
-  className: "font-pixel",
-};
+import {
+  Nunito,
+  Kalam,
+  Caveat,
+  Outfit,
+  Plus_Jakarta_Sans,
+  JetBrains_Mono,
+} from "next/font/google";
 
-export const silkscreen = {
-  variable: "--font-silkscreen",
-  className: "font-silkscreen",
-};
-
-export const display = {
-  variable: "--font-display",
-  className: "font-display",
-};
-
-export const creative = {
-  variable: "--font-creative",
-  className: "font-creative",
-};
-
-export const kalam = {
-  variable: "--font-kalam",
-  className: "font-kalam",
-};
-
-export const caveat = {
-  variable: "--font-caveat",
-  className: "font-caveat",
-};
-
-export const nunito = {
+export const nunito = Nunito({
+  subsets: ["latin"],
+  weight: ["400", "600", "700", "800"],
   variable: "--font-nunito",
-  className: "font-sans",
-};
+  display: "swap",
+});
 
-export const jetbrainsMono = {
-  variable: "--font-mono",
-  className: "font-mono",
-};
+export const kalam = Kalam({
+  subsets: ["latin"],
+  weight: ["400", "700"],
+  variable: "--font-kalam",
+  display: "swap",
+});
 
-export const outfit = {
+export const caveat = Caveat({
+  subsets: ["latin"],
+  weight: ["600", "700"],
+  variable: "--font-caveat",
+  display: "swap",
+});
+
+export const outfit = Outfit({
+  subsets: ["latin"],
+  weight: ["500", "600", "700", "800"],
   variable: "--font-outfit",
-  className: "font-outfit",
-};
+  display: "swap",
+});
 
+export const jakarta = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+export const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-mono",
+  display: "swap",
+});
+
+export const display = outfit;
+export const creative = outfit;
+export const pixel = jetbrainsMono;
+export const silkscreen = jetbrainsMono;
 export const geist = nunito;
 export const greatVibes = { className: "font-serif italic" };
 export const brush = { className: "font-serif italic" };

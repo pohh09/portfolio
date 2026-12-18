@@ -4,16 +4,24 @@ export const navigation = [
     href: "#home",
   },
   {
-    name: "Projects",
-    href: "#projects",
+    name: "About",
+    href: "#about",
   },
   {
     name: "Services",
     href: "#services",
   },
   {
-    name: "Tech",
-    href: "#tech",
+    name: "Projects",
+    href: "#projects",
+  },
+  {
+    name: "How I Work",
+    href: "#how-i-work",
+  },
+  {
+    name: "Tech Stack",
+    href: "#skills",
   },
   {
     name: "Contact",

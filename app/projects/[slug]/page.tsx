@@ -26,6 +26,18 @@ export async function generateMetadata({ params }: PageProps) {
   return {
     title: `${project.title} — Product Case Study | Pooja Daki`,
     description: project.description,
+    openGraph: {
+      title: `${project.title} — Product Case Study | Pooja Daki`,
+      description: project.description,
+      type: "article",
+      images: [project.image],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${project.title} — Product Case Study | Pooja Daki`,
+      description: project.description,
+      images: [project.image],
+    },
   };
 }
 

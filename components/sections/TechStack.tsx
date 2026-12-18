@@ -62,7 +62,7 @@ export default function TechStack() {
               style={{ fontFamily: "var(--font-kalam), 'Kalam', cursive, sans-serif" }}
             >
               Technical Stack &amp;{" "}
-              <span className="text-[#E85D8B] relative inline-block">
+              <span className="text-[#D4336A] relative inline-block">
                 Ecosystem.
                 <motion.svg
                   className="absolute -bottom-1.5 left-0 w-full h-3.5 overflow-visible pointer-events-none text-[#E85D8B]"
